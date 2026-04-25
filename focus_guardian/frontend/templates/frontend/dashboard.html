@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Guardian | Study Buddy</title>
+  <link rel="icon" type="image/svg+xml" href="/static/frontend/img/cute-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7B8cy4pM+qO7V1R+FrJ6Ro9EMw8fP9YbJM7WQpA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/frontend/css/styles.css" />
+</head>
+<body class="theme-dark min-h-screen">
+  <main class="container mx-auto px-4 md:px-6 py-6 md:py-8 relative z-10 dashboard-shell">
+    <div class="floating-stickers" aria-hidden="true">
+      <span class="float-sticker s1"></span>
+      <span class="float-sticker s2"></span>
+      <span class="float-sticker s3"></span>
+      <span class="float-sticker s4"></span>
+      <span class="float-sticker s5"></span>
+      <span class="float-sticker s6"></span>
+      <span class="float-sticker s7"></span>
+      <span class="float-sticker s8"></span>
+      <span class="float-sticker s9"></span>
+      <span class="float-sticker s10"></span>
+      <span class="float-sticker s11"></span>
+      <span class="float-sticker s12"></span>
+      <span class="float-sticker alt a1"></span>
+      <span class="float-sticker alt a2"></span>
+      <span class="float-sticker alt a3"></span>
+      <span class="float-sticker alt a4"></span>
+      <span class="float-sticker alt a5"></span>
+      <span class="float-sticker alt a6"></span>
+    </div>
+    <header class="top-window">
+      <div class="top-window-controls">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="hero-strip"></div>
+      <div class="top-window-content">
+        <div>
+          <p class="tagline mb-2"><i class="fa-solid fa-heart mr-1"></i> focus buddy mode</p>
+          <h1 class="text-3xl md:text-4xl font-bold app-title">Welcome to focus guardian !<span class="spark">✧</span></h1>
+          <p class="text-sm text-current opacity-85">Stay focused with a soft, calm productivity flow.</p>
+        </div>
+        <label class="theme-switch" for="themeToggle" aria-label="Toggle theme">
+          <input id="themeToggle" class="theme-switch__input" type="checkbox" />
+          <span class="theme-switch__track">
+            <span class="theme-switch__thumb"></span>
+          </span>
+          <span id="themeLabel" class="theme-switch__label">Dark</span>
+        </label>
+      </div>
+    </header>
+    <section class="sticker-dock" aria-label="Pastel sticker dock">
+      <span class="sticker-chip"><i class="fa-solid fa-paperclip"></i></span>
+      <span class="sticker-chip"><i class="fa-solid fa-headphones-simple"></i></span>
+      <span class="sticker-chip"><i class="fa-solid fa-teddy-bear"></i></span>
+      <span class="sticker-chip"><i class="fa-solid fa-bottle-droplet"></i></span>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid--hero">
+      <article class="retro-window panel p-4 md:p-5">
+        <div class="window-bar"><span><i class="fa-solid fa-music mr-1"></i> study music player</span></div>
+        <div class="music-player">
+          <div class="music-player__chrome">
+            <div class="music-player__chrome-left">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="music-player__chrome-right">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="music-player__head">
+            <input id="musicSearchInput" class="cute-input music-player__search" placeholder="Search songs (lofi, piano, chill...)" />
+            <button id="musicSearchBtn" class="cute-btn music-player__search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <div class="music-player__now">
+            <img id="musicCover" class="music-player__cover" alt="Now playing cover" />
+            <div>
+              <p id="musicTitle" class="music-player__title">Pick a track to begin</p>
+              <p id="musicArtist" class="music-player__artist">Music preview player</p>
+            </div>
+          </div>
+          <div class="music-player__progress-row">
+            <span class="music-player__star">⭐</span>
+            <input id="musicProgress" class="music-player__progress" type="range" min="0" max="100" value="0" />
+          </div>
+          <div class="music-player__controls">
+            <button id="musicPrev" class="mini-pill" type="button" aria-label="Previous track">
+              <span class="control-icon control-icon--prev" aria-hidden="true"></span>
+            </button>
+            <button id="musicPlayPause" class="mini-pill" type="button" aria-label="Play or pause">
+              <span id="musicPlayPauseIcon" class="control-icon control-icon--play" aria-hidden="true"></span>
+            </button>
+            <button id="musicNext" class="mini-pill" type="button" aria-label="Next track">
+              <span class="control-icon control-icon--next" aria-hidden="true"></span>
+            </button>
+            <a id="musicOpenSpotify" class="mini-pill music-player__open" href="#" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+          <label class="music-player__autoplay">
+            <input id="musicAutoplay" type="checkbox" />
+            <span>Autoplay next track</span>
+          </label>
+          <div id="musicStatus" class="music-player__status">Loading tracks...</div>
+          <div id="musicTrackList" class="music-track-list"></div>
+          <audio id="musicAudio" preload="none"></audio>
+        </div>
+      </article>
+      <article class="retro-window panel panel-about p-4 md:p-5">
+        <div class="window-bar"><span><i class="fa-regular fa-heart mr-1"></i> what this app does</span></div>
+        <div class="about-sticker-row">
+          <span class="about-chip"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <span class="about-chip"><i class="fa-solid fa-star"></i></span>
+          <span class="about-chip"><i class="fa-solid fa-heart"></i></span>
+          <span class="about-chip"><i class="fa-solid fa-cloud"></i></span>
+        </div>
+        <div class="soft-card">
+          <ul class="friendly-list text-sm space-y-2">
+            <li><i class="fa-solid fa-eye"></i> Monitors active app + OCR text for distractions</li>
+            <li><i class="fa-solid fa-brain"></i> Calculates a focus score that updates live</li>
+            <li><i class="fa-solid fa-comment-dots"></i> Sends friendly interventions when needed</li>
+            <li><i class="fa-solid fa-shield-halved"></i> Simulates blocking/censoring distracting content</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="cuteAlert" class="retro-window panel p-4 hidden"></section>
+
+    <section class="dashboard-grid dashboard-grid--metrics">
+      <article class="retro-window panel panel--metric panel-pattern panel-pattern--grid p-4"><h2 class="metric-label"><i class="fa-solid fa-bullseye"></i> focus score</h2><div id="currentScore" class="metric-value">0</div></article>
+      <article class="retro-window panel panel--metric panel-pattern panel-pattern--plaid p-4"><h2 class="metric-label"><i class="fa-solid fa-triangle-exclamation"></i> distraction risk</h2><div id="avgDistraction" class="metric-sub">0%</div></article>
+      <article class="retro-window panel panel--metric panel-pattern panel-pattern--dots p-4"><h2 class="metric-label"><i class="fa-solid fa-bell"></i> nudges sent</h2><div id="interventionCount" class="metric-sub">0</div></article>
+      <article class="retro-window panel panel--metric panel-pattern panel-inspired p-4"><h2 class="metric-label"><i class="fa-solid fa-seedling"></i> current mode</h2><div id="focusStatus" class="metric-status">Monitoring...</div></article>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid--charts">
+      <article class="retro-window panel panel-pattern panel-pattern--grid p-4 chart-panel">
+        <div class="window-bar"><span><i class="fa-solid fa-chart-line mr-1"></i> focus trend</span></div>
+        <p class="chart-subtitle">Your smoothed focus score over time</p>
+        <div class="chart-shell chart-shell--line"><canvas id="focusChart"></canvas></div>
+      </article>
+      <article class="retro-window panel panel-pattern panel-pattern--plaid p-4">
+        <div class="window-bar"><span><i class="fa-solid fa-chart-pie mr-1"></i> app usage</span></div>
+        <p class="chart-subtitle">Where your screen time is going</p>
+        <div class="app-usage-layout">
+          <div class="app-chart-wrap">
+            <canvas id="appChart"></canvas>
+          </div>
+          <div>
+            <p class="text-sm mb-2"><b>Most used apps</b></p>
+            <div id="appUsageList" class="space-y-2"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid--tools">
+      <article class="retro-window panel panel-pattern panel-pattern--dots panel--apps p-4">
+        <div class="window-bar"><span><i class="fa-solid fa-list-check mr-1"></i> distraction app manager</span></div>
+        <div class="manager-sticker-strip">
+          <img src="/static/frontend/img/manager-stickers.png" alt="Cute productivity stickers" />
+        </div>
+        <div class="manager-badges">
+          <span class="manager-badge">study mode</span>
+          <span class="manager-badge">app shield</span>
+          <span class="manager-badge">focus filter</span>
+        </div>
+        <div class="tool-row">
+          <input id="newAppName" class="cute-input flex-1" placeholder="Example: YouTube, Steam, Swiggy..." />
+          <input id="newAppCategory" class="cute-input w-32" placeholder="type" />
+          <button id="addDistractionApp" class="cute-btn"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <p class="manager-note">Add apps you want Focus Guardian to treat as distraction triggers.</p>
+        <div id="distractionAppsList" class="space-y-2 text-sm pretty-scroll"></div>
+      </article>
+      <article class="retro-window panel panel-pattern panel-inspired panel-keyword p-4">
+        <div class="window-bar"><span><i class="fa-solid fa-magnifying-glass mr-1"></i> ai keyword watch</span></div>
+        <p class="text-sm opacity-85 mb-3">Words like <b>food</b>, <b>games</b>, <b>reels</b>, <b>youtube</b> + your custom app list are treated as distraction signals.</p>
+        <div id="keywordInsights" class="text-sm"></div>
+        <div class="block-config">
+          <p class="block-config__title">Browser block keywords</p>
+          <p class="block-config__hint">Used by the YouTube blocker extension to block specific distracting content.</p>
+          <div class="block-config__row">
+            <input id="blockKeywordInput" class="cute-input flex-1" placeholder="Add keyword (e.g. minecraft)" />
+            <button id="addBlockKeywordBtn" class="cute-btn" type="button"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div id="blockKeywordsList" class="block-keywords-list"></div>
+          <button id="saveBlockKeywordsBtn" class="cute-btn block-config__save" type="button">Save keywords</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid dashboard-grid--logs">
+      <article class="retro-window panel panel-pattern panel-pattern--grid p-4"><div class="window-bar"><span><i class="fa-regular fa-clock mr-1"></i> recent activity</span></div><div id="activityTable" class="overflow-auto max-h-72 text-sm"></div></article>
+      <article class="retro-window panel panel-pattern panel-pattern--plaid p-4"><div class="window-bar"><span><i class="fa-regular fa-message mr-1"></i> intervention log</span></div><div id="interventionTable" class="overflow-auto max-h-72 text-sm"></div></article>
+    </section>
+  </main>
+  <script src="/static/frontend/js/dashboard.js"></script>
+</body>
+</html>
