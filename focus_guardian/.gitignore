@@ -1,0 +1,51 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django
+*.sqlite3
+staticfiles/
+local_settings.py
+
+# ML model artifacts (large binaries — track separately if needed)
+# ml_models/*.pkl   <- comment this out if you want to push the model
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Test / Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# LaTeX build artifacts (keep .tex, discard compiled output)
+reports/*.aux
+reports/*.log
+reports/*.out
+reports/*.toc
+reports/*.pdf
+
+# Node (if browser extension build step added later)
+node_modules/

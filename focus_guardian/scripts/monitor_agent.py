@@ -1,6 +1,9 @@
 import argparse
 import os
+import platform
 import re
+import shutil
+import subprocess
 import threading
 import time
 from collections import deque
@@ -30,6 +33,14 @@ DIST = {
     "chat",
     "discord",
 }
+
+
+def _run_text_cmd(parts):
+    try:
+        completed = subprocess.run(parts, check=False, capture_output=True, text=True, timeout=1.2)
+    except Exception:
+        return ""
+    return (completed.stdout or "").strip()
 
 
 def configure_tesseract(tesseract_cmd=None):
@@ -85,16 +96,49 @@ def kw_score(text, app_name=""):
 
 
 def active_title():
-    if win32gui is None:
-        return "UnknownApp"
-    return win32gui.GetWindowText(win32gui.GetForegroundWindow()) or "UnknownApp"
+    if win32gui is not None:
+        return win32gui.GetWindowText(win32gui.GetForegroundWindow()) or "UnknownApp"
+
+    system = platform.system().lower()
+    if system == "linux" and shutil.which("xdotool"):
+        title = _run_text_cmd(["xdotool", "getactivewindow", "getwindowname"])
+        if title:
+            return title[:255]
+    if system == "darwin" and shutil.which("osascript"):
+        title = _run_text_cmd(
+            [
+                "osascript",
+                "-e",
+                'tell application "System Events" to get name of first process whose frontmost is true',
+            ]
+        )
+        if title:
+            return title[:255]
+    return "UnknownApp"
 
 
 def idle():
-    if win32api is None:
-        return 0.0
-    li = win32api.GetLastInputInfo()
-    return max(0.0, (win32api.GetTickCount() - li) / 1000.0)
+    if win32api is not None:
+        li = win32api.GetLastInputInfo()
+        return max(0.0, (win32api.GetTickCount() - li) / 1000.0)
+
+    system = platform.system().lower()
+    if system == "linux" and shutil.which("xprintidle"):
+        raw = _run_text_cmd(["xprintidle"])
+        try:
+            return max(0.0, float(raw) / 1000.0)
+        except (TypeError, ValueError):
+            return 0.0
+    if system == "darwin" and shutil.which("ioreg"):
+        raw = _run_text_cmd(["ioreg", "-c", "IOHIDSystem"])
+        match = re.search(r'"HIDIdleTime" = (\d+)', raw)
+        if not match:
+            return 0.0
+        try:
+            return max(0.0, int(match.group(1)) / 1_000_000_000.0)
+        except (TypeError, ValueError):
+            return 0.0
+    return 0.0
 
 
 def show_popup(message, title="Focus Guardian", duration_seconds=5):

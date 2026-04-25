@@ -43,6 +43,17 @@ class InterventionController:
                 "action": action,
                 "active_app": latest_activity.active_app,
                 "distraction_probability": latest_activity.distraction_probability,
+                "trigger_ratio": round(ratio, 4),
+                "threshold": self.distraction_threshold,
+                "explicit_distraction": bool(explicit_distraction),
+                "trigger_reasons": [
+                    reason
+                    for reason, enabled in (
+                        ("threshold_crossed", ratio >= self.distraction_threshold),
+                        ("explicit_distraction_signal", explicit_distraction),
+                    )
+                    if enabled
+                ],
                 "matched_apps": matched_apps,
                 "matched_keywords": matched_keywords,
             },

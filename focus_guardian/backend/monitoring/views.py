@@ -9,6 +9,7 @@ from django.db.models import Avg
 from django.utils import timezone
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework import status
 from analytics_engine.scoring import calculate_focus_score, build_feature_vector
 from interventions.services import InterventionController
 from ml_engine.services import MLPredictor
@@ -145,6 +146,60 @@ class DashboardDataAPIView(APIView):
             "distraction_apps": DistractionAppSerializer(DistractionApp.objects.filter(is_active=True), many=True).data,
         })
 
+
+class LabelRecentActivityAPIView(APIView):
+    """
+    Store ground-truth labels directly into ActivityLog.metadata.
+    This avoids schema changes while enabling real dataset creation.
+
+    POST payload:
+      - label: 0 or 1 (0=focused, 1=distracted)
+      - minutes: optional int, default 2 (label last N minutes of activity rows)
+      - note: optional string (e.g., "coding", "youtube")
+    """
+
+    def post(self, request):
+        label = request.data.get("label")
+        minutes = request.data.get("minutes", 2)
+        rows = request.data.get("rows")
+        note = (request.data.get("note") or "").strip()[:140]
+
+        if label not in (0, 1, "0", "1", True, False):
+            return Response({"detail": "label must be 0 or 1"}, status=status.HTTP_400_BAD_REQUEST)
+        normalized_label = 1 if str(label).lower() in {"1", "true"} else 0
+        try:
+            minutes = int(minutes)
+        except (TypeError, ValueError):
+            minutes = 2
+        minutes = max(1, min(30, minutes))
+
+        qs = ActivityLog.objects.all()
+        if rows is not None:
+            try:
+                rows = int(rows)
+            except (TypeError, ValueError):
+                rows = 0
+            rows = max(1, min(500, rows))
+            qs = qs[:rows]
+        else:
+            since = timezone.now() - timezone.timedelta(minutes=minutes)
+            qs = qs.filter(timestamp__gte=since)
+        updated = 0
+        labeled_at = timezone.now().isoformat()
+        for row in qs:
+            meta = row.metadata or {}
+            meta["ground_truth"] = normalized_label
+            meta["ground_truth_at"] = labeled_at
+            if note:
+                meta["ground_truth_note"] = note
+            row.metadata = meta
+            row.save(update_fields=["metadata"])
+            updated += 1
+
+        return Response(
+            {"updated_rows": updated, "label": normalized_label, "minutes": minutes},
+            status=status.HTTP_200_OK,
+        )
 
 class DistractionAppsAPIView(APIView):
     def get(self, request):

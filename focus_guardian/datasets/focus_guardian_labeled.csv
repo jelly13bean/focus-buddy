@@ -1,0 +1,321 @@
+timestamp,active_app,idle_time_seconds,app_switch_rate,keyword_score,focus_probability,distraction_probability,ground_truth,ground_truth_note
+2026-04-26T09:10:26.144451,Visual Studio Code - focus_guardian/models.py (78),7.8,0.122,0.83,0.7566,0.2434,0,controlled_focused
+2026-04-26T09:30:42.722304,Twitter/X - trending (6),43.997,0.9,0.26,0.1055,0.8945,1,controlled_distracted
+2026-04-26T09:19:44.873264,Chrome - Docs and StackOverflow (20),6.008,0.429,0.306,0.4472,0.5528,0,controlled_at_risk_noisy
+2026-04-26T09:26:58.657282,Firefox - arXiv abstract (74),13.525,0.393,0.451,0.4866,0.5134,0,controlled_at_risk_noisy
+2026-04-26T09:41:28.331330,Instagram - explore feed (87),20.795,0.666,0.258,0.2831,0.7169,1,controlled_distracted
+2026-04-26T09:10:41.984868,Terminal - pytest --tb=short (80),0.0,0.122,0.743,0.7543,0.2457,0,controlled_focused
+2026-04-26T09:00:56.673575,PyCharm - train_model.py (7),5.188,0.135,0.878,0.7823,0.2177,0,controlled_focused
+2026-04-26T09:39:06.784530,Twitter/X - trending (69),63.489,0.714,0.161,0.0498,0.9502,1,controlled_distracted
+2026-04-26T09:05:29.973603,Cursor - scripts/evaluate_model.py (41),5.094,0.313,0.797,0.688,0.312,0,controlled_focused
+2026-04-26T09:41:52.192520,Spotify - browsing (90),49.464,0.505,0.186,0.1913,0.8087,0,controlled_distracted
+2026-04-26T09:38:49.027750,Discord - random chat (67),47.446,0.649,0.167,0.1421,0.8579,1,controlled_distracted
+2026-04-26T09:37:54.341314,Netflix - episode (60),49.502,0.784,0.141,0.0755,0.9245,1,controlled_distracted
+2026-04-26T09:05:53.884050,Terminal - pytest --tb=short (44),9.736,0.242,0.916,0.7413,0.2587,0,controlled_focused
+2026-04-26T09:04:41.626471,PyCharm - train_model.py (35),7.717,0.071,0.758,0.7462,0.2538,0,controlled_focused
+2026-04-26T09:09:29.891624,Cursor - backend/monitoring/views.py (71),0.725,0.294,0.868,0.7414,0.2586,0,controlled_focused
+2026-04-26T09:32:33.725162,Spotify - browsing (20),52.606,0.551,0.088,0.1231,0.8769,1,controlled_distracted
+2026-04-26T09:42:34.280420,Instagram - explore feed (95),48.668,0.609,0.248,0.1835,0.8165,1,controlled_distracted
+2026-04-26T09:01:38.750435,Cursor - scripts/evaluate_model.py (12),5.289,0.182,0.92,0.7821,0.2179,0,controlled_focused
+2026-04-26T09:22:41.810654,Firefox - Lecture slides (42),23.856,0.493,0.645,0.4858,0.5142,1,controlled_at_risk_noisy
+2026-04-26T09:24:01.387683,PDF Viewer - Notes.pdf (52),19.566,0.294,0.315,0.4415,0.5585,0,controlled_at_risk
+2026-04-26T09:28:08.381128,PDF Viewer - Notes.pdf (83),5.482,0.339,0.698,0.6376,0.3624,0,controlled_at_risk
+2026-04-26T09:35:28.358310,Spotify - browsing (42),24.652,0.743,0.178,0.2084,0.7916,1,controlled_distracted
+2026-04-26T09:36:17.362735,Discord - random chat (48),79.664,0.569,0.184,0.0424,0.9576,0,controlled_distracted
+2026-04-26T09:37:37.702763,Discord - random chat (58),36.686,0.641,0.327,0.2535,0.7465,1,controlled_distracted
+2026-04-26T09:15:45.068684,Cursor - scripts/evaluate_model.py (118),6.135,0.0,0.813,0.7996,0.2004,0,controlled_focused
+2026-04-26T09:37:21.969948,Discord - random chat (56),55.607,0.665,0.269,0.1431,0.8569,1,controlled_distracted
+2026-04-26T09:08:33.616884,Cursor - scripts/evaluate_model.py (64),3.483,0.122,0.856,0.785,0.215,0,controlled_focused
+2026-04-26T09:06:48.648574,Visual Studio Code - DSA notes (51),7.894,0.174,0.804,0.7278,0.2722,0,controlled_focused
+2026-04-26T09:32:00.258514,WhatsApp - group chat (16),77.143,0.612,0.249,0.0637,0.9363,1,controlled_distracted
+2026-04-26T09:32:09.474936,Reddit - r/funny (17),42.184,0.114,0.283,0.3976,0.6024,0,controlled_distracted
+2026-04-26T09:21:54.831388,Firefox - arXiv abstract (36),18.162,0.352,0.511,0.5053,0.4947,0,controlled_at_risk
+2026-04-26T09:17:13.582021,Firefox - MDN Docs (1),32.274,0.295,0.373,0.4115,0.5885,0,controlled_at_risk
+2026-04-26T09:31:12.996449,WhatsApp - group chat (10),25.801,0.473,0.031,0.2394,0.7606,1,controlled_distracted
+2026-04-26T09:06:56.322181,PyCharm - train_model.py (52),4.299,0.097,0.836,0.7827,0.2173,0,controlled_focused
+2026-04-26T09:30:17.622275,Discord - random chat (3),56.774,0.631,0.306,0.1652,0.8348,1,controlled_distracted
+2026-04-26T09:02:09.993744,Visual Studio Code - DSA notes (16),7.441,0.048,0.657,0.7149,0.2851,0,controlled_focused
+2026-04-26T09:20:50.215367,Chrome - YouTube (tutorial) (28),2.551,0.264,0.368,0.5441,0.4559,0,controlled_at_risk
+2026-04-26T09:18:25.323562,PDF Viewer - Notes.pdf (10),25.586,0.292,0.672,0.56,0.44,0,controlled_at_risk
+2026-04-26T09:34:17.776665,Instagram - explore feed (33),14.895,0.591,0.348,0.3701,0.6299,1,controlled_distracted
+2026-04-26T09:40:16.992233,Spotify - browsing (78),44.894,0.416,0.279,0.2792,0.7208,1,controlled_distracted
+2026-04-26T09:11:06.698442,Visual Studio Code - DSA notes (83),3.824,0.192,0.787,0.7317,0.2683,0,controlled_focused
+2026-04-26T09:34:57.221156,Discord - random chat (38),80.753,0.743,0.133,0.0,1.0,1,controlled_distracted
+2026-04-26T09:19:04.333666,Firefox - arXiv abstract (15),14.282,0.178,0.641,0.6345,0.3655,0,controlled_at_risk
+2026-04-26T09:27:20.153563,PDF Viewer - Notes.pdf (77),34.86,0.122,0.485,0.5058,0.4942,0,controlled_at_risk
+2026-04-26T09:03:54.864627,PyCharm - analytics_engine/scoring.py (29),8.511,0.17,0.881,0.7572,0.2428,0,controlled_focused
+2026-04-26T09:22:16.116798,Chrome - YouTube (tutorial) (39),17.226,0.347,0.592,0.5436,0.4564,0,controlled_at_risk
+2026-04-26T09:38:32.862127,Chrome - YouTube Shorts (65),71.839,0.629,0.236,0.0749,0.9251,1,controlled_distracted
+2026-04-26T09:00:00.357360,Terminal - python manage.py runserver (0),5.39,0.119,0.724,0.7257,0.2743,0,controlled_focused
+2026-04-26T09:19:30.765519,Firefox - Lecture slides (18),0.0,0.309,0.615,0.6379,0.3621,0,controlled_at_risk
+2026-04-26T09:34:34.703547,Reddit - r/funny (35),87.474,0.421,0.306,0.1105,0.8895,1,controlled_distracted
+2026-04-26T09:13:36.277247,Terminal - python manage.py runserver (102),9.366,0.216,0.746,0.6836,0.3164,0,controlled_focused
+2026-04-26T09:27:45.927007,PDF Viewer - Notes.pdf (80),6.037,0.242,0.399,0.5498,0.4502,0,controlled_at_risk
+2026-04-26T09:34:10.413515,Spotify - browsing (32),49.447,0.531,0.087,0.1431,0.8569,1,controlled_distracted
+2026-04-26T09:32:18.928892,Discord - random chat (18),5.119,0.419,0.314,0.4577,0.5423,1,controlled_distracted
+2026-04-26T09:37:06.268866,Netflix - episode (54),81.805,0.737,0.103,0.0,1.0,1,controlled_distracted
+2026-04-26T09:00:25.042974,Terminal - pytest --tb=short (3),4.481,0.186,0.832,0.7492,0.2508,0,controlled_focused
+2026-04-26T09:26:01.203274,Firefox - arXiv abstract (67),47.287,0.281,0.637,0.4594,0.5406,0,controlled_at_risk
+2026-04-26T09:36:57.245288,Spotify - browsing (53),44.897,0.523,0.371,0.2785,0.7215,1,controlled_distracted
+2026-04-26T09:17:21.551629,Chrome - YouTube (tutorial) (2),22.707,0.312,0.657,0.5591,0.4409,0,controlled_at_risk
+2026-04-26T09:35:14.182058,Twitter/X - trending (40),51.262,0.556,0.195,0.1699,0.8301,1,controlled_distracted
+2026-04-26T09:08:50.817088,Cursor - scripts/evaluate_model.py (66),2.331,0.144,0.917,0.8066,0.1934,0,controlled_focused
+2026-04-26T09:29:37.927851,Firefox - Lecture slides (94),1.846,0.193,0.417,0.5914,0.4086,0,controlled_at_risk
+2026-04-26T09:31:04.439903,Netflix - episode (9),39.196,0.852,0.304,0.1599,0.8401,1,controlled_distracted
+2026-04-26T09:03:06.356227,Visual Studio Code - DSA notes (23),3.706,0.0,0.746,0.7828,0.2172,0,controlled_focused
+2026-04-26T09:34:48.033345,Twitter/X - trending (37),64.033,0.553,0.148,0.0989,0.9011,1,controlled_distracted
+2026-04-26T09:11:45.622348,Visual Studio Code - DSA notes (88),7.45,0.17,0.86,0.7534,0.2466,0,controlled_focused
+2026-04-26T09:03:13.599033,Cursor - scripts/evaluate_model.py (24),5.215,0.069,0.873,0.8033,0.1967,0,controlled_focused
+2026-04-26T09:24:25.204624,PDF Viewer - Notes.pdf (55),18.492,0.319,0.454,0.4929,0.5071,0,controlled_at_risk
+2026-04-26T09:22:33.256027,PDF Viewer - Notes.pdf (41),21.687,0.506,0.575,0.4626,0.5374,0,controlled_at_risk
+2026-04-26T09:28:34.851956,Chrome - GeeksForGeeks (86),25.87,0.368,0.542,0.4805,0.5195,0,controlled_at_risk_noisy
+2026-04-26T09:12:58.879755,Cursor - backend/monitoring/views.py (97),3.888,0.227,0.727,0.6954,0.3046,0,controlled_focused
+2026-04-26T09:15:28.856708,PyCharm - analytics_engine/scoring.py (116),0.0,0.0,0.718,0.7871,0.2129,0,controlled_focused
+2026-04-26T09:06:17.167635,Terminal - python manage.py runserver (47),3.74,0.062,0.842,0.7995,0.2005,0,controlled_focused
+2026-04-26T09:40:00.566597,Netflix - episode (76),53.565,0.702,0.046,0.0495,0.9505,1,controlled_distracted
+2026-04-26T09:33:30.043929,Twitter/X - trending (27),31.918,0.647,0.058,0.1638,0.8362,1,controlled_distracted
+2026-04-26T09:36:01.344836,Twitter/X - trending (46),49.776,0.552,0.0,0.0993,0.9007,1,controlled_distracted
+2026-04-26T09:08:42.116548,Visual Studio Code - DSA notes (65),6.074,0.183,0.869,0.7585,0.2415,0,controlled_focused
+2026-04-26T09:28:42.136826,Firefox - Lecture slides (87),35.485,0.234,0.472,0.4591,0.5409,0,controlled_at_risk
+2026-04-26T09:23:04.942220,Chrome - YouTube (tutorial) (45),28.978,0.084,0.552,0.5705,0.4295,0,controlled_at_risk
+2026-04-26T09:17:53.151795,Chrome - Docs and StackOverflow (6),17.717,0.201,0.826,0.6861,0.3139,1,controlled_at_risk_noisy
+2026-04-26T09:14:09.027653,Cursor - scripts/evaluate_model.py (106),2.611,0.01,0.809,0.8094,0.1906,0,controlled_focused
+2026-04-26T09:02:49.009257,PyCharm - train_model.py (21),1.885,0.034,0.757,0.7831,0.2169,0,controlled_focused
+2026-04-26T09:04:25.122441,Visual Studio Code - focus_guardian/models.py (33),4.436,0.0,0.839,0.8172,0.1828,0,controlled_focused
+2026-04-26T09:16:24.710088,PyCharm - train_model.py (123),7.063,0.0,0.668,0.738,0.262,0,controlled_focused
+2026-04-26T09:27:30.328662,Chrome - YouTube (tutorial) (78),13.366,0.594,0.506,0.4387,0.5613,0,controlled_at_risk
+2026-04-26T09:13:13.642361,Cursor - scripts/evaluate_model.py (99),4.108,0.033,0.883,0.8245,0.1755,0,controlled_focused
+2026-04-26T09:32:25.446002,Instagram - explore feed (19),36.036,0.647,0.107,0.1661,0.8339,1,controlled_distracted
+2026-04-26T09:05:22.518660,Visual Studio Code - focus_guardian/models.py (40),7.998,0.087,0.71,0.7204,0.2796,0,controlled_focused
+2026-04-26T09:40:42.912161,Netflix - episode (81),30.036,0.552,0.108,0.225,0.775,1,controlled_distracted
+2026-04-26T09:18:33.237760,PDF Viewer - Notes.pdf (11),19.763,0.185,0.7,0.6328,0.3672,0,controlled_at_risk
+2026-04-26T09:24:10.233446,Firefox - arXiv abstract (53),12.129,0.331,0.765,0.6398,0.3602,0,controlled_at_risk
+2026-04-26T09:04:01.764326,Cursor - backend/monitoring/views.py (30),5.719,0.183,0.991,0.8082,0.1918,0,controlled_focused
+2026-04-26T09:24:57.253219,Chrome - GitHub PR review (59),17.198,0.312,0.632,0.572,0.428,0,controlled_at_risk
+2026-04-26T09:26:25.393886,Firefox - MDN Docs (70),12.09,0.352,0.768,0.6338,0.3662,0,controlled_at_risk
+2026-04-26T09:23:46.076679,Chrome - GeeksForGeeks (50),21.739,0.376,0.814,0.6035,0.3965,0,controlled_at_risk
+2026-04-26T09:10:17.092470,Terminal - pytest --tb=short (77),3.609,0.044,0.914,0.8351,0.1649,0,controlled_focused
+2026-04-26T09:26:16.794854,Firefox - arXiv abstract (69),23.961,0.354,0.677,0.5471,0.4529,0,controlled_at_risk
+2026-04-26T09:31:44.563835,WhatsApp - group chat (14),52.01,0.603,0.165,0.1383,0.8617,1,controlled_distracted
+2026-04-26T09:40:49.737083,Spotify - browsing (82),56.906,0.536,0.169,0.1429,0.8571,1,controlled_distracted
+2026-04-26T09:08:18.498766,Terminal - python manage.py runserver (62),4.041,0.0,0.87,0.8312,0.1688,0,controlled_focused
+2026-04-26T09:16:17.930938,PyCharm - analytics_engine/scoring.py (122),6.258,0.08,0.844,0.7837,0.2163,0,controlled_focused
+2026-04-26T09:02:40.978128,Visual Studio Code - DSA notes (20),0.0,0.238,0.961,0.8011,0.1989,0,controlled_focused
+2026-04-26T09:27:37.318369,Firefox - Lecture slides (79),15.849,0.302,0.609,0.5719,0.4281,0,controlled_at_risk
+2026-04-26T09:11:54.912306,PyCharm - analytics_engine/scoring.py (89),0.862,0.121,0.833,0.7872,0.2128,0,controlled_focused
+2026-04-26T09:29:14.811976,PDF Viewer - Notes.pdf (91),28.904,0.245,0.447,0.4725,0.5275,0,controlled_at_risk
+2026-04-26T09:10:00.536959,PyCharm - analytics_engine/scoring.py (75),8.218,0.11,0.683,0.7003,0.2997,0,controlled_focused
+2026-04-26T09:23:22.682489,PDF Viewer - Notes.pdf (47),1.01,0.603,0.683,0.5578,0.4422,0,controlled_at_risk
+2026-04-26T09:22:08.232846,PDF Viewer - Notes.pdf (38),15.736,0.408,0.654,0.5531,0.4469,0,controlled_at_risk
+2026-04-26T09:26:42.754466,Firefox - Lecture slides (72),10.628,0.355,0.422,0.5002,0.4998,0,controlled_at_risk
+2026-04-26T09:23:36.463025,PDF Viewer - Notes.pdf (49),30.33,0.443,0.369,0.3663,0.6337,0,controlled_at_risk
+2026-04-26T09:13:04.873945,Cursor - backend/monitoring/views.py (98),5.194,0.142,0.834,0.7623,0.2377,0,controlled_focused
+2026-04-26T09:00:41.383218,Cursor - scripts/evaluate_model.py (5),7.907,0.244,0.733,0.6746,0.3254,0,controlled_focused
+2026-04-26T09:28:17.008757,Firefox - arXiv abstract (84),7.865,0.306,0.697,0.6389,0.3611,0,controlled_at_risk
+2026-04-26T09:38:18.628664,WhatsApp - group chat (63),51.05,0.54,0.46,0.2822,0.7178,1,controlled_distracted
+2026-04-26T09:14:18.798243,Cursor - backend/monitoring/views.py (107),4.654,0.094,0.788,0.7629,0.2371,0,controlled_focused
+2026-04-26T09:17:44.030061,Chrome - Docs and StackOverflow (5),19.399,0.312,0.498,0.5094,0.4906,0,controlled_at_risk
+2026-04-26T09:05:45.077327,Cursor - scripts/evaluate_model.py (43),1.63,0.062,0.95,0.8512,0.1488,0,controlled_focused
+2026-04-26T09:30:32.216941,Spotify - browsing (5),47.287,0.763,0.236,0.1301,0.8699,1,controlled_distracted
+2026-04-26T09:16:48.032900,Terminal - pytest --tb=short (126),2.665,0.194,0.889,0.7764,0.2236,0,controlled_focused
+2026-04-26T09:02:18.627981,Visual Studio Code - DSA notes (17),4.463,0.091,0.726,0.7401,0.2599,0,controlled_focused
+2026-04-26T09:39:45.285618,Netflix - episode (74),35.525,0.335,0.415,0.4005,0.5995,1,controlled_distracted
+2026-04-26T09:04:48.354849,Cursor - backend/monitoring/views.py (36),1.878,0.166,0.873,0.783,0.217,0,controlled_focused
+2026-04-26T09:20:42.463451,Chrome - GitHub PR review (27),15.915,0.271,0.374,0.4883,0.5117,0,controlled_at_risk
+2026-04-26T09:14:48.091906,Terminal - pytest --tb=short (111),9.026,0.145,0.886,0.7663,0.2337,0,controlled_focused
+2026-04-26T09:36:42.344427,Instagram - explore feed (51),53.919,0.547,0.13,0.1356,0.8644,1,controlled_distracted
+2026-04-26T09:35:21.263135,WhatsApp - group chat (41),28.904,0.599,0.222,0.2585,0.7415,1,controlled_distracted
+2026-04-26T09:39:28.108559,Netflix - episode (72),97.077,0.619,0.337,0.0135,0.9865,1,controlled_distracted
+2026-04-26T09:19:12.756117,Chrome - YouTube (tutorial) (16),12.833,0.397,0.622,0.5564,0.4436,0,controlled_at_risk_noisy
+2026-04-26T09:14:26.820844,Cursor - backend/monitoring/views.py (108),7.286,0.132,0.929,0.7948,0.2052,0,controlled_focused
+2026-04-26T09:16:10.692442,PyCharm - analytics_engine/scoring.py (121),5.135,0.141,0.815,0.7553,0.2447,0,controlled_focused
+2026-04-26T09:38:56.813185,Instagram - explore feed (68),49.452,0.711,0.188,0.1204,0.8796,1,controlled_distracted
+2026-04-26T09:04:34.206161,PyCharm - train_model.py (34),3.664,0.126,0.804,0.7622,0.2378,0,controlled_focused
+2026-04-26T09:37:46.648728,Chrome - YouTube Shorts (59),59.217,0.63,0.469,0.2201,0.7799,1,controlled_distracted
+2026-04-26T09:13:28.710657,PyCharm - analytics_engine/scoring.py (101),3.208,0.043,0.836,0.8062,0.1938,0,controlled_focused
+2026-04-26T09:17:37.291755,Chrome - GeeksForGeeks (4),10.316,0.208,0.476,0.5747,0.4253,0,controlled_at_risk
+2026-04-26T09:40:56.367162,Discord - random chat (83),54.991,0.539,0.206,0.1646,0.8354,1,controlled_distracted
+2026-04-26T09:12:09.787066,Cursor - scripts/evaluate_model.py (91),6.434,0.009,0.876,0.8206,0.1794,0,controlled_focused
+2026-04-26T09:38:09.707317,Reddit - r/funny (62),46.417,0.59,0.333,0.2331,0.7669,1,controlled_distracted
+2026-04-26T09:39:52.745419,Instagram - explore feed (75),42.134,0.595,0.019,0.1236,0.8764,1,controlled_distracted
+2026-04-26T09:08:10.768672,Visual Studio Code - focus_guardian/models.py (61),4.069,0.118,0.706,0.7241,0.2759,0,controlled_focused
+2026-04-26T09:07:38.229088,Visual Studio Code - focus_guardian/models.py (57),3.194,0.1,0.935,0.8256,0.1744,0,controlled_focused
+2026-04-26T09:20:56.559888,Chrome - YouTube (tutorial) (29),19.581,0.265,0.564,0.5515,0.4485,1,controlled_at_risk_noisy
+2026-04-26T09:14:58.400283,Terminal - python manage.py runserver (112),2.601,0.156,0.825,0.7645,0.2355,0,controlled_focused
+2026-04-26T09:42:25.091400,Discord - random chat (94),27.671,0.69,0.182,0.2159,0.7841,1,controlled_distracted
+2026-04-26T09:29:28.993525,PDF Viewer - Notes.pdf (93),7.198,0.483,0.381,0.4535,0.5465,0,controlled_at_risk
+2026-04-26T09:20:16.156933,Firefox - Lecture slides (24),24.862,0.268,0.43,0.4747,0.5253,0,controlled_at_risk
+2026-04-26T09:04:57.245894,Terminal - python manage.py runserver (37),8.122,0.033,0.726,0.7451,0.2549,0,controlled_focused
+2026-04-26T09:19:52.281340,Chrome - GitHub PR review (21),18.075,0.207,0.298,0.4716,0.5284,0,controlled_at_risk
+2026-04-26T09:00:09.717706,Cursor - scripts/evaluate_model.py (1),0.157,0.186,0.791,0.7506,0.2494,0,controlled_focused
+2026-04-26T09:21:37.192930,Chrome - Docs and StackOverflow (34),11.254,0.595,0.693,0.5221,0.4779,0,controlled_at_risk
+2026-04-26T09:22:49.460030,Firefox - Lecture slides (43),9.729,0.425,0.703,0.592,0.408,0,controlled_at_risk
+2026-04-26T09:21:29.697234,Firefox - arXiv abstract (33),28.194,0.321,0.387,0.4248,0.5752,0,controlled_at_risk
+2026-04-26T09:13:54.012504,Cursor - backend/monitoring/views.py (104),8.433,0.262,0.719,0.6607,0.3393,0,controlled_focused
+2026-04-26T09:31:38.179076,Twitter/X - trending (13),19.109,0.45,0.229,0.3545,0.6455,1,controlled_distracted
+2026-04-26T09:35:45.076159,Instagram - explore feed (44),29.149,0.534,0.282,0.3044,0.6956,1,controlled_distracted
+2026-04-26T09:03:37.055105,Terminal - python manage.py runserver (27),0.0,0.072,0.908,0.8378,0.1622,0,controlled_focused
+2026-04-26T09:12:40.153339,Visual Studio Code - focus_guardian/models.py (95),2.675,0.12,0.844,0.7844,0.2156,0,controlled_focused
+2026-04-26T09:01:46.820413,PyCharm - analytics_engine/scoring.py (13),0.0,0.03,0.726,0.7799,0.2201,0,controlled_focused
+2026-04-26T09:07:05.666779,Cursor - scripts/evaluate_model.py (53),7.327,0.121,0.888,0.7821,0.2179,0,controlled_focused
+2026-04-26T09:33:38.240391,Reddit - r/funny (28),47.301,0.511,0.28,0.2361,0.7639,1,controlled_distracted
+2026-04-26T09:32:48.679107,Spotify - browsing (22),70.069,0.448,0.208,0.1346,0.8654,1,controlled_distracted
+2026-04-26T09:15:37.263835,PyCharm - analytics_engine/scoring.py (117),6.301,0.032,0.814,0.7883,0.2117,0,controlled_focused
+2026-04-26T09:40:09.150549,Chrome - YouTube Shorts (77),49.923,0.484,0.23,0.2144,0.7856,1,controlled_distracted
+2026-04-26T09:17:06.573530,PDF Viewer - Notes.pdf (0),17.356,0.27,0.625,0.5834,0.4166,0,controlled_at_risk
+2026-04-26T09:36:32.846392,Discord - random chat (50),30.122,0.563,0.15,0.2376,0.7624,1,controlled_distracted
+2026-04-26T09:29:20.872201,PDF Viewer - Notes.pdf (92),6.68,0.316,0.573,0.5908,0.4092,0,controlled_at_risk
+2026-04-26T09:41:44.086969,Spotify - browsing (89),37.64,0.34,0.105,0.2665,0.7335,1,controlled_distracted
+2026-04-26T09:30:09.196826,Spotify - browsing (2),31.734,0.699,0.247,0.222,0.778,1,controlled_distracted
+2026-04-26T09:30:02.317573,Twitter/X - trending (1),56.13,0.69,0.164,0.0902,0.9098,1,controlled_distracted
+2026-04-26T09:09:45.091237,Terminal - python manage.py runserver (73),1.494,0.07,0.759,0.7728,0.2272,0,controlled_focused
+2026-04-26T09:22:57.783135,Chrome - GitHub PR review (44),16.057,0.397,0.635,0.5482,0.4518,0,controlled_at_risk
+2026-04-26T09:39:20.546678,WhatsApp - group chat (71),22.822,0.505,0.335,0.3624,0.6376,1,controlled_distracted
+2026-04-26T09:35:53.763301,WhatsApp - group chat (45),0.0,0.517,0.278,0.43,0.57,1,controlled_distracted
+2026-04-26T09:38:00.911010,Spotify - browsing (61),20.853,0.327,0.209,0.3823,0.6177,1,controlled_distracted
+2026-04-26T09:21:13.533276,Firefox - Lecture slides (31),8.627,0.336,0.572,0.5751,0.4249,0,controlled_at_risk
+2026-04-26T09:21:20.388519,Firefox - MDN Docs (32),36.838,0.276,0.775,0.5597,0.4403,0,controlled_at_risk
+2026-04-26T09:41:37.657612,WhatsApp - group chat (88),26.336,0.448,0.43,0.4052,0.5948,1,controlled_distracted
+2026-04-26T09:26:33.378717,Chrome - YouTube (tutorial) (71),19.557,0.453,0.488,0.4552,0.5448,0,controlled_at_risk
+2026-04-26T09:18:02.608303,Chrome - Docs and StackOverflow (7),11.254,0.251,0.638,0.6206,0.3794,0,controlled_at_risk
+2026-04-26T09:41:06.828997,WhatsApp - group chat (84),72.85,0.477,0.026,0.0402,0.9598,1,controlled_distracted
+2026-04-26T09:22:00.098639,Firefox - arXiv abstract (37),20.477,0.471,0.375,0.4,0.6,0,controlled_at_risk
+2026-04-26T09:18:50.069175,Firefox - arXiv abstract (13),18.813,0.39,0.392,0.4418,0.5582,0,controlled_at_risk
+2026-04-26T09:05:12.830495,PyCharm - analytics_engine/scoring.py (39),4.811,0.066,0.763,0.7623,0.2377,0,controlled_focused
+2026-04-26T09:05:38.586321,Terminal - python manage.py runserver (42),0.0,0.053,0.976,0.872,0.128,0,controlled_focused
+2026-04-26T09:03:20.530887,Visual Studio Code - focus_guardian/models.py (25),4.106,0.045,0.866,0.8136,0.1864,0,controlled_focused
+2026-04-26T09:11:20.667774,Cursor - backend/monitoring/views.py (85),6.762,0.077,0.742,0.7417,0.2583,0,controlled_focused
+2026-04-26T09:16:00.369372,Terminal - pytest --tb=short (120),8.705,0.061,0.729,0.7339,0.2661,0,controlled_focused
+2026-04-26T09:25:38.105570,Firefox - arXiv abstract (64),15.83,0.123,0.638,0.646,0.354,0,controlled_at_risk
+2026-04-26T09:25:20.350421,PDF Viewer - Notes.pdf (62),19.265,0.335,0.461,0.4867,0.5133,0,controlled_at_risk
+2026-04-26T09:26:10.172913,Firefox - arXiv abstract (68),16.054,0.255,0.488,0.539,0.461,0,controlled_at_risk
+2026-04-26T09:24:50.173869,PDF Viewer - Notes.pdf (58),29.623,0.248,0.743,0.5867,0.4133,0,controlled_at_risk
+2026-04-26T09:06:25.623496,Cursor - backend/monitoring/views.py (48),6.369,0.267,0.686,0.6545,0.3455,0,controlled_focused
+2026-04-26T09:30:26.733093,WhatsApp - group chat (4),60.747,0.507,0.289,0.185,0.815,1,controlled_distracted
+2026-04-26T09:37:13.319133,Twitter/X - trending (55),34.501,0.551,0.044,0.1809,0.8191,1,controlled_distracted
+2026-04-26T09:25:12.475064,Firefox - Lecture slides (61),28.568,0.222,0.529,0.5149,0.4851,0,controlled_at_risk
+2026-04-26T09:40:32.813257,Chrome - YouTube Shorts (80),71.924,0.543,0.328,0.1416,0.8584,1,controlled_distracted
+2026-04-26T09:30:58.775638,Spotify - browsing (8),62.755,0.663,0.151,0.0667,0.9333,1,controlled_distracted
+2026-04-26T09:13:45.484934,Terminal - pytest --tb=short (103),4.609,0.123,0.959,0.8213,0.1787,0,controlled_focused
+2026-04-26T09:29:44.910451,Chrome - GeeksForGeeks (95),11.744,0.446,0.447,0.4736,0.5264,0,controlled_at_risk
+2026-04-26T09:28:58.335014,Chrome - Docs and StackOverflow (89),13.966,0.444,0.747,0.5851,0.4149,0,controlled_at_risk
+2026-04-26T09:03:28.014718,Visual Studio Code - DSA notes (26),2.677,0.163,0.893,0.7893,0.2107,0,controlled_focused
+2026-04-26T09:17:29.009319,Chrome - GitHub PR review (3),8.118,0.249,0.48,0.571,0.429,0,controlled_at_risk
+2026-04-26T09:07:20.968081,Cursor - scripts/evaluate_model.py (55),1.878,0.202,0.937,0.7964,0.2036,0,controlled_focused
+2026-04-26T09:25:04.324942,PDF Viewer - Notes.pdf (60),16.589,0.373,0.626,0.5506,0.4494,0,controlled_at_risk
+2026-04-26T09:10:08.559716,Cursor - scripts/evaluate_model.py (76),6.939,0.135,0.868,0.7712,0.2288,0,controlled_focused
+2026-04-26T09:04:08.171935,PyCharm - train_model.py (31),7.073,0.126,0.872,0.7755,0.2245,0,controlled_focused
+2026-04-26T09:12:18.836314,Terminal - python manage.py runserver (92),2.889,0.132,0.804,0.7634,0.2366,0,controlled_focused
+2026-04-26T09:00:33.672352,Visual Studio Code - focus_guardian/models.py (4),7.84,0.195,0.797,0.7179,0.2821,0,controlled_focused
+2026-04-26T09:27:14.558440,PDF Viewer - Notes.pdf (76),26.31,0.345,0.605,0.5118,0.4882,0,controlled_at_risk
+2026-04-26T09:09:21.467704,Visual Studio Code - DSA notes (70),7.901,0.064,0.78,0.7566,0.2434,0,controlled_focused
+2026-04-26T09:29:53.565797,Reddit - r/funny (0),48.868,0.661,0.148,0.1245,0.8755,1,controlled_distracted
+2026-04-26T09:20:09.574370,Firefox - Lecture slides (23),7.323,0.38,0.507,0.5391,0.4609,0,controlled_at_risk
+2026-04-26T09:34:42.838219,Twitter/X - trending (36),45.694,0.514,0.101,0.1702,0.8298,1,controlled_distracted
+2026-04-26T09:15:04.790968,Visual Studio Code - DSA notes (113),2.04,0.171,0.905,0.7938,0.2062,0,controlled_focused
+2026-04-26T09:32:57.559775,Discord - random chat (23),88.115,0.441,0.081,0.0111,0.9889,1,controlled_distracted
+2026-04-26T09:38:42.221877,Spotify - browsing (66),13.387,0.439,0.03,0.3025,0.6975,1,controlled_distracted
+2026-04-26T09:33:20.408716,Netflix - episode (26),55.894,0.481,0.198,0.1781,0.8219,1,controlled_distracted
+2026-04-26T09:11:37.770626,PyCharm - train_model.py (87),7.399,0.263,0.678,0.6482,0.3518,0,controlled_focused
+2026-04-26T09:15:12.509502,Cursor - scripts/evaluate_model.py (114),1.764,0.159,0.724,0.7268,0.2732,0,controlled_focused
+2026-04-26T09:21:06.883534,Firefox - arXiv abstract (30),20.322,0.28,0.631,0.5697,0.4303,0,controlled_at_risk
+2026-04-26T09:05:04.085251,Visual Studio Code - DSA notes (38),0.0,0.034,0.8,0.8078,0.1922,0,controlled_focused
+2026-04-26T09:11:12.028565,Visual Studio Code - DSA notes (84),6.369,0.101,0.654,0.7,0.3,0,controlled_focused
+2026-04-26T09:07:30.419133,Terminal - pytest --tb=short (56),1.437,0.225,0.843,0.7523,0.2477,0,controlled_focused
+2026-04-26T09:19:38.033601,Firefox - MDN Docs (19),23.264,0.232,0.627,0.5727,0.4273,0,controlled_at_risk
+2026-04-26T09:09:12.162563,Visual Studio Code - focus_guardian/models.py (69),5.082,0.098,0.767,0.7511,0.2489,0,controlled_focused
+2026-04-26T09:12:32.227942,Terminal - pytest --tb=short (94),5.586,0.183,0.859,0.7565,0.2435,0,controlled_focused
+2026-04-26T09:09:54.114453,Cursor - backend/monitoring/views.py (74),6.075,0.152,0.846,0.7597,0.2403,0,controlled_focused
+2026-04-26T09:07:14.926362,Visual Studio Code - DSA notes (54),4.076,0.007,0.87,0.8286,0.1714,0,controlled_focused
+2026-04-26T09:01:14.994652,Cursor - scripts/evaluate_model.py (9),3.21,0.024,0.757,0.7811,0.2189,0,controlled_focused
+2026-04-26T09:40:26.877770,Spotify - browsing (79),58.995,0.37,0.186,0.1988,0.8012,1,controlled_distracted
+2026-04-26T09:34:24.700159,WhatsApp - group chat (34),46.143,0.696,0.153,0.1251,0.8749,1,controlled_distracted
+2026-04-26T09:25:45.078756,Chrome - GitHub PR review (65),14.008,0.416,0.468,0.4831,0.5169,0,controlled_at_risk
+2026-04-26T09:28:00.660095,Firefox - arXiv abstract (82),23.476,0.515,0.634,0.4756,0.5244,0,controlled_at_risk_noisy
+2026-04-26T09:01:05.446339,Cursor - scripts/evaluate_model.py (8),2.181,0.265,0.842,0.7351,0.2649,0,controlled_focused
+2026-04-26T09:01:52.439076,PyCharm - train_model.py (14),0.903,0.105,0.85,0.7998,0.2002,0,controlled_focused
+2026-04-26T09:20:24.676674,Firefox - arXiv abstract (25),43.414,0.425,0.441,0.3469,0.6531,0,controlled_at_risk
+2026-04-26T09:01:29.399968,Terminal - pytest --tb=short (11),1.002,0.129,0.683,0.7239,0.2761,0,controlled_focused
+2026-04-26T09:23:14.516164,Firefox - MDN Docs (46),13.919,0.529,0.72,0.5448,0.4552,0,controlled_at_risk
+2026-04-26T09:12:26.205791,Visual Studio Code - DSA notes (93),5.17,0.214,0.829,0.7354,0.2646,0,controlled_focused
+2026-04-26T09:27:05.795558,Chrome - Docs and StackOverflow (75),18.018,0.176,0.124,0.413,0.587,0,controlled_at_risk
+2026-04-26T09:10:56.347559,Visual Studio Code - DSA notes (82),3.234,0.173,0.931,0.7987,0.2013,0,controlled_focused
+2026-04-26T09:42:16.883536,Discord - random chat (93),43.021,0.476,0.24,0.2504,0.7496,1,controlled_distracted
+2026-04-26T09:33:05.729335,Instagram - explore feed (24),48.762,0.444,0.317,0.268,0.732,1,controlled_distracted
+2026-04-26T09:10:49.888039,Cursor - scripts/evaluate_model.py (81),7.165,0.0,0.784,0.7837,0.2163,0,controlled_focused
+2026-04-26T09:35:05.743680,Netflix - episode (39),28.336,0.263,0.191,0.3664,0.6336,1,controlled_distracted
+2026-04-26T09:23:53.941796,Firefox - arXiv abstract (51),15.123,0.211,0.374,0.5126,0.4874,0,controlled_at_risk
+2026-04-26T09:33:45.741068,Instagram - explore feed (29),52.578,0.446,0.188,0.1999,0.8001,1,controlled_distracted
+2026-04-26T09:15:53.539147,PyCharm - train_model.py (119),7.18,0.058,0.855,0.7916,0.2084,0,controlled_focused
+2026-04-26T09:27:52.504923,Chrome - GitHub PR review (81),24.864,0.422,0.619,0.4966,0.5034,0,controlled_at_risk
+2026-04-26T09:16:58.798042,PyCharm - train_model.py (127),7.312,0.247,0.949,0.7628,0.2372,0,controlled_focused
+2026-04-26T09:01:22.495526,Cursor - scripts/evaluate_model.py (10),10.13,0.122,0.866,0.7612,0.2388,0,controlled_focused
+2026-04-26T09:24:42.829625,Chrome - Docs and StackOverflow (57),20.249,0.317,0.699,0.5842,0.4158,0,controlled_at_risk
+2026-04-26T09:39:37.124093,WhatsApp - group chat (73),90.638,0.517,0.302,0.0621,0.9379,1,controlled_distracted
+2026-04-26T09:04:17.368134,Terminal - python manage.py runserver (32),7.466,0.041,0.731,0.7468,0.2532,0,controlled_focused
+2026-04-26T09:31:30.704385,Reddit - r/funny (12),42.42,0.675,0.148,0.1464,0.8536,1,controlled_distracted
+2026-04-26T09:16:34.057258,Cursor - scripts/evaluate_model.py (124),3.503,0.221,0.601,0.6487,0.3513,0,controlled_focused
+2026-04-26T09:20:01.727424,Chrome - GeeksForGeeks (22),16.811,0.348,0.353,0.4492,0.5508,0,controlled_at_risk
+2026-04-26T09:36:49.429185,Spotify - browsing (52),33.966,0.589,0.235,0.2462,0.7538,1,controlled_distracted
+2026-04-26T09:18:42.388776,PDF Viewer - Notes.pdf (12),17.337,0.377,0.457,0.4784,0.5216,0,controlled_at_risk
+2026-04-26T09:31:21.539204,Twitter/X - trending (11),43.093,0.381,0.014,0.1926,0.8074,1,controlled_distracted
+2026-04-26T09:41:22.079048,Twitter/X - trending (86),75.533,0.513,0.127,0.0566,0.9434,1,controlled_distracted
+2026-04-26T09:24:33.177809,Chrome - GitHub PR review (56),19.865,0.297,0.622,0.562,0.438,0,controlled_at_risk
+2026-04-26T09:33:14.260653,Reddit - r/funny (25),78.663,0.491,0.0,0.0005,0.9995,1,controlled_distracted
+2026-04-26T09:28:26.579820,Firefox - MDN Docs (85),20.048,0.453,0.549,0.4774,0.5226,1,controlled_at_risk_noisy
+2026-04-26T09:24:17.928880,PDF Viewer - Notes.pdf (54),7.225,0.465,0.683,0.5802,0.4198,0,controlled_at_risk
+2026-04-26T09:36:10.781170,Discord - random chat (47),18.534,0.296,0.198,0.3986,0.6014,1,controlled_distracted
+2026-04-26T09:18:10.084245,Chrome - GitHub PR review (8),26.803,0.361,0.606,0.5043,0.4957,0,controlled_at_risk
+2026-04-26T09:12:00.966762,PyCharm - analytics_engine/scoring.py (90),1.584,0.055,0.918,0.8411,0.1589,0,controlled_focused
+2026-04-26T09:14:32.682271,Terminal - pytest --tb=short (109),9.373,0.062,0.795,0.7572,0.2428,0,controlled_focused
+2026-04-26T09:08:02.301462,Terminal - python manage.py runserver (60),0.641,0.124,0.7,0.7339,0.2661,0,controlled_focused
+2026-04-26T09:36:25.307536,Reddit - r/funny (49),31.002,0.258,0.096,0.3189,0.6811,1,controlled_distracted
+2026-04-26T09:25:54.268945,Firefox - arXiv abstract (66),30.713,0.428,0.327,0.3528,0.6472,0,controlled_at_risk
+2026-04-26T09:02:25.523106,PyCharm - train_model.py (18),5.52,0.145,0.785,0.7402,0.2598,0,controlled_focused
+2026-04-26T09:26:49.571993,Chrome - YouTube (tutorial) (73),24.002,0.596,0.48,0.3835,0.6165,0,controlled_at_risk_noisy
+2026-04-26T09:14:02.633008,Visual Studio Code - DSA notes (105),3.096,0.208,0.88,0.7664,0.2336,0,controlled_focused
+2026-04-26T09:22:24.590534,Chrome - GeeksForGeeks (40),14.28,0.356,0.498,0.5151,0.4849,0,controlled_at_risk_noisy
+2026-04-26T09:28:48.191943,Chrome - YouTube (tutorial) (88),17.329,0.226,0.577,0.5797,0.4203,0,controlled_at_risk
+2026-04-26T09:35:36.307385,Twitter/X - trending (43),83.258,0.431,0.227,0.0933,0.9067,1,controlled_distracted
+2026-04-26T09:07:53.374192,PyCharm - analytics_engine/scoring.py (59),4.866,0.108,0.778,0.7532,0.2468,0,controlled_focused
+2026-04-26T09:02:33.938817,Cursor - backend/monitoring/views.py (19),1.611,0.275,0.747,0.6961,0.3039,0,controlled_focused
+2026-04-26T09:37:29.832657,WhatsApp - group chat (57),53.575,0.664,0.356,0.187,0.813,1,controlled_distracted
+2026-04-26T09:18:17.685551,Firefox - MDN Docs (9),20.317,0.527,0.088,0.2664,0.7336,0,controlled_at_risk
+2026-04-26T09:29:06.877704,Firefox - MDN Docs (90),38.038,0.189,0.651,0.5358,0.4642,0,controlled_at_risk
+2026-04-26T09:10:34.607264,Terminal - python manage.py runserver (79),6.873,0.207,0.88,0.7507,0.2493,0,controlled_focused
+2026-04-26T09:00:16.242171,Cursor - scripts/evaluate_model.py (2),10.799,0.151,0.812,0.7268,0.2732,0,controlled_focused
+2026-04-26T09:02:00.133977,PyCharm - analytics_engine/scoring.py (15),3.817,0.067,0.85,0.8008,0.1992,0,controlled_focused
+2026-04-26T09:13:20.684886,PyCharm - train_model.py (100),7.539,0.139,0.793,0.7373,0.2627,0,controlled_focused
+2026-04-26T09:06:10.549435,Visual Studio Code - DSA notes (46),7.382,0.064,0.797,0.7658,0.2342,0,controlled_focused
+2026-04-26T09:12:50.810195,PyCharm - train_model.py (96),1.276,0.145,0.942,0.8208,0.1792,0,controlled_focused
+2026-04-26T09:06:00.897109,PyCharm - train_model.py (45),3.819,0.067,0.775,0.7705,0.2295,0,controlled_focused
+2026-04-26T09:16:40.544214,Terminal - python manage.py runserver (125),2.721,0.086,0.83,0.7907,0.2093,0,controlled_focused
+2026-04-26T09:09:37.524103,Cursor - scripts/evaluate_model.py (72),5.117,0.106,0.725,0.7317,0.2683,0,controlled_focused
+2026-04-26T09:25:30.478418,Firefox - Lecture slides (63),21.388,0.299,0.566,0.5329,0.4671,0,controlled_at_risk
+2026-04-26T09:18:58.572381,Chrome - YouTube (tutorial) (14),27.53,0.349,0.72,0.5512,0.4488,0,controlled_at_risk
+2026-04-26T09:03:45.667399,Visual Studio Code - DSA notes (28),3.843,0.1,0.769,0.7568,0.2432,0,controlled_focused
+2026-04-26T09:38:24.758152,Instagram - explore feed (64),7.212,0.358,0.234,0.4383,0.5617,1,controlled_distracted
+2026-04-26T09:19:20.405896,Chrome - Docs and StackOverflow (17),17.263,0.537,0.452,0.4209,0.5791,0,controlled_at_risk
+2026-04-26T09:39:12.338378,WhatsApp - group chat (70),53.978,0.665,0.229,0.1339,0.8661,1,controlled_distracted
+2026-04-26T09:21:46.940449,PDF Viewer - Notes.pdf (35),20.08,0.432,0.461,0.4494,0.5506,1,controlled_at_risk_noisy
+2026-04-26T09:20:33.582564,Chrome - YouTube (tutorial) (26),22.19,0.429,0.473,0.4467,0.5533,0,controlled_at_risk
+2026-04-26T09:08:57.819819,Visual Studio Code - focus_guardian/models.py (67),10.714,0.115,0.815,0.7411,0.2589,0,controlled_focused
+2026-04-26T09:11:28.236483,PyCharm - train_model.py (86),6.101,0.137,0.721,0.7151,0.2849,0,controlled_focused
+2026-04-26T09:31:54.694043,Chrome - YouTube Shorts (15),71.906,0.608,0.0,0.0,1.0,1,controlled_distracted
+2026-04-26T09:08:26.339311,PyCharm - analytics_engine/scoring.py (63),1.009,0.141,0.821,0.7749,0.2251,0,controlled_focused
+2026-04-26T09:32:40.672016,Reddit - r/funny (21),73.944,0.661,0.324,0.0902,0.9098,1,controlled_distracted
+2026-04-26T09:09:04.065322,Visual Studio Code - focus_guardian/models.py (68),4.562,0.07,0.842,0.7933,0.2067,0,controlled_focused
+2026-04-26T09:30:48.565244,Reddit - r/funny (7),25.32,0.329,0.527,0.4903,0.5097,1,controlled_distracted
+2026-04-26T09:06:34.317110,Visual Studio Code - DSA notes (49),0.0,0.144,0.943,0.8269,0.1731,0,controlled_focused
+2026-04-26T09:42:02.603289,Spotify - browsing (91),17.203,0.679,0.221,0.279,0.721,1,controlled_distracted
+2026-04-26T09:06:41.617289,Cursor - backend/monitoring/views.py (50),0.0,0.245,0.906,0.7765,0.2235,0,controlled_focused
+2026-04-26T09:41:14.576473,Instagram - explore feed (85),90.085,0.303,0.102,0.0593,0.9407,1,controlled_distracted
+2026-04-26T09:33:53.883681,Reddit - r/funny (30),14.805,0.583,0.129,0.286,0.714,1,controlled_distracted
+2026-04-26T09:14:40.752743,Visual Studio Code - DSA notes (110),3.752,0.048,0.815,0.7934,0.2066,0,controlled_focused
+2026-04-26T09:23:29.186701,PDF Viewer - Notes.pdf (48),0.0,0.504,0.688,0.5989,0.4011,0,controlled_at_risk
+2026-04-26T09:07:46.523540,Visual Studio Code - DSA notes (58),2.968,0.133,0.778,0.7521,0.2479,0,controlled_focused
+2026-04-26T09:42:10.644191,Twitter/X - trending (92),53.604,0.733,0.124,0.0695,0.9305,1,controlled_distracted
+2026-04-26T09:00:50.407648,Terminal - pytest --tb=short (6),1.565,0.014,0.929,0.8604,0.1396,0,controlled_focused
+2026-04-26T09:34:01.564758,Netflix - episode (31),42.951,0.457,0.367,0.3078,0.6922,1,controlled_distracted
+2026-04-26T09:02:58.764366,Terminal - python manage.py runserver (22),6.245,0.145,0.916,0.7899,0.2101,0,controlled_focused
+2026-04-26T09:15:21.789879,Terminal - pytest --tb=short (115),6.652,0.089,0.846,0.7796,0.2204,0,controlled_focused

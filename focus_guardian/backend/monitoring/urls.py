@@ -9,6 +9,7 @@ from .views import (
     SpotifyTrackSearchAPIView,
     BrowserDistractionCheckAPIView,
     BrowserBlockConfigAPIView,
+    LabelRecentActivityAPIView,
 )
 
 urlpatterns = [
@@ -21,4 +22,5 @@ urlpatterns = [
     path("spotify/tracks", SpotifyTrackSearchAPIView.as_view()),
     path("browser-check", BrowserDistractionCheckAPIView.as_view()),
     path("browser-block-config", BrowserBlockConfigAPIView.as_view()),
+    path("label-recent-activity", LabelRecentActivityAPIView.as_view()),
 ]
