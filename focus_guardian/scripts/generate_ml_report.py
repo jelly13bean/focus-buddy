@@ -2,10 +2,10 @@
 """
 generate_ml_report.py
 Produces four artefacts in reports/:
-  1. confusion_matrix.png   — visual confusion matrix
-  2. shap_summary.png       — SHAP beeswarm feature importance
-  3. model_comparison.png   — bar chart of RF vs GBM vs LR accuracy
-  4. model_comparison.md    — Markdown table of all model metrics
+  1. confusion_matrix.png   - visual confusion matrix
+  2. shap_summary.png       - SHAP beeswarm feature importance
+  3. model_comparison.png   - bar chart of RF vs GBM vs LR accuracy
+  4. model_comparison.md    - Markdown table of all model metrics
 
 Run from the project root with the venv active:
     python scripts/generate_ml_report.py
@@ -16,7 +16,7 @@ import pickle
 import numpy as np
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")          # headless – no display needed
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from pathlib import Path
@@ -31,7 +31,6 @@ from sklearn.metrics import (
 
 warnings.filterwarnings("ignore")
 
-# ── Paths ─────────────────────────────────────────────────
 ROOT     = Path(__file__).resolve().parent.parent
 DATA_CSV = ROOT / "datasets" / "focus_guardian_labeled.csv"
 MODEL_PKL= ROOT / "ml_models"  / "focus_model.pkl"
@@ -42,7 +41,6 @@ FEATURES = ["keyword_score", "app_switch_rate", "idle_time_seconds"]
 TARGET   = "ground_truth"
 FEAT_LABELS = ["Keyword Score", "App Switch Rate", "Idle Time (s)"]
 
-# ── Palette ───────────────────────────────────────────────
 CLR_PRIMARY  = "#5a4e9b"
 CLR_ACCENT   = "#8f7adf"
 CLR_GOOD     = "#7ec98f"
@@ -58,8 +56,7 @@ plt.rcParams.update({
     "figure.facecolor"  : "white",
 })
 
-# ── Load data ─────────────────────────────────────────────
-print("Loading dataset …")
+print("Loading dataset...")
 df = pd.read_csv(DATA_CSV)
 X  = df[FEATURES].values
 y  = df[TARGET].values
@@ -68,15 +65,14 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.25, stratify=y, random_state=42
 )
 
-# ── Models ────────────────────────────────────────────────
 models = {
     "Random\nForest":          RandomForestClassifier(n_estimators=180, random_state=42),
     "Gradient\nBoosting":      GradientBoostingClassifier(n_estimators=120, learning_rate=0.08, random_state=42),
     "Logistic\nRegression":    LogisticRegression(max_iter=500, random_state=42),
 }
 
-# ── 1. Confusion Matrix ────────────────────────────────────
-print("Generating confusion matrix …")
+# Confusion Matrix
+print("Generating confusion matrix...")
 with open(MODEL_PKL, "rb") as f:
     rf_model = pickle.load(f)
 
@@ -86,7 +82,6 @@ cm     = confusion_matrix(y_test, y_pred)
 fig, ax = plt.subplots(figsize=(5.5, 4.5))
 im = ax.imshow(cm, cmap="Purples")
 
-# Annotate cells
 for i in range(2):
     for j in range(2):
         color = "white" if cm[i,j] > cm.max() / 2 else CLR_PRIMARY
@@ -103,20 +98,18 @@ plt.tight_layout()
 out = OUT_DIR / "confusion_matrix.png"
 plt.savefig(out, dpi=150, bbox_inches="tight")
 plt.close()
-print(f"  ✓  {out}")
+print(f"  Saved: {out}")
 
-# ── 2. SHAP Summary Plot ───────────────────────────────────
-print("Generating SHAP summary …")
+# SHAP Summary Plot
+print("Generating SHAP summary...")
 try:
     import shap
     explainer  = shap.TreeExplainer(rf_model)
     shap_vals  = explainer.shap_values(X_test)
 
-    # For binary RF shap_values returns list [class0, class1]
     sv = shap_vals[1] if isinstance(shap_vals, list) else shap_vals
 
     fig, ax = plt.subplots(figsize=(7, 4))
-    # Manual dot beeswarm (avoids shap's pyplot show() call)
     means = np.abs(sv).mean(axis=0)
     order = np.argsort(means)
     colors = [CLR_GOOD, CLR_WARN, CLR_ACCENT]
@@ -131,7 +124,7 @@ try:
         ax.text(val + 0.002, bar.get_y() + bar.get_height()/2,
                 f"{val:.3f}", va="center", fontsize=10, color=CLR_PRIMARY)
 
-    ax.set_xlabel("Mean |SHAP value| → impact on distraction probability", fontsize=10)
+    ax.set_xlabel("Mean |SHAP value| -> impact on distraction probability", fontsize=10)
     ax.set_title("SHAP Feature Importance — Focus Guardian RF Model",
                  fontsize=12, fontweight="bold", color=CLR_PRIMARY)
     ax.set_facecolor(CLR_BG)
@@ -139,12 +132,12 @@ try:
     out = OUT_DIR / "shap_summary.png"
     plt.savefig(out, dpi=150, bbox_inches="tight")
     plt.close()
-    print(f"  ✓  {out}")
+    print(f"  Saved: {out}")
 except Exception as e:
-    print(f"  ⚠  SHAP skipped: {e}")
+    print(f"  SHAP skipped: {e}")
 
-# ── 3 & 4. Model Comparison ───────────────────────────────
-print("Running model comparison …")
+# Model Comparison
+print("Running model comparison...")
 results = {}
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
@@ -164,7 +157,6 @@ for name, clf in models.items():
                          cv_mean=cv_scores.mean(), cv_std=cv_scores.std())
     print(f"    {name.replace(chr(10),' '):<22}  acc={acc:.4f}  f1={f1:.4f}")
 
-# Bar chart
 fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
 names     = list(results.keys())
 bar_colors= [CLR_ACCENT, CLR_WARN, CLR_GOOD]
@@ -193,9 +185,8 @@ plt.tight_layout()
 out = OUT_DIR / "model_comparison.png"
 plt.savefig(out, dpi=150, bbox_inches="tight")
 plt.close()
-print(f"  ✓  {out}")
+print(f"  Saved: {out}")
 
-# Markdown table
 md_lines = [
     "# Focus Guardian — Model Comparison\n",
     f"Dataset: `{DATA_CSV.name}` · {len(df)} samples · 25% test split · 5-fold CV\n",
@@ -204,7 +195,7 @@ md_lines = [
 ]
 highlight = {"Random\nForest"}
 for name, r in results.items():
-    tag = " ⭐" if name in highlight else ""
+    tag = " (best)" if name in highlight else ""
     md_lines.append(
         f"| **{name.replace(chr(10),' ')}{tag}** "
         f"| {r['acc']:.4f} | {r['prec']:.4f} | {r['rec']:.4f} "
@@ -220,6 +211,6 @@ md_lines += [
 ]
 out = OUT_DIR / "model_comparison.md"
 out.write_text("\n".join(md_lines))
-print(f"  ✓  {out}")
+print(f"  Saved: {out}")
 
-print("\n✅ All reports written to", OUT_DIR)
+print("\nAll reports written to", OUT_DIR)

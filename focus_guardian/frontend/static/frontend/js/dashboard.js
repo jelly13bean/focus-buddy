@@ -1,4 +1,3 @@
-// ─── State ────────────────────────────────────────────────────────────────────
 let focusChart;
 let appChart;
 let musicTracks = [];
@@ -14,7 +13,6 @@ const ACTIVE_TAB_KEY = "fg-active-tab";
 let lastRefreshTime = null;
 let refreshIntervalId = null;
 
-// ─── Focus Ring ───────────────────────────────────────────────────────────────
 function drawFocusRing(score) {
   const fill = document.getElementById("focusRingFill");
   const numEl = document.getElementById("currentScore");
@@ -30,7 +28,6 @@ function drawFocusRing(score) {
   numEl.textContent = pct.toFixed(0);
 }
 
-// ─── XAI Card ─────────────────────────────────────────────────────────────────
 function renderXAICard(latestActivity) {
   const kwEl = document.getElementById("xaiKwVal");
   const idleEl = document.getElementById("xaiIdleVal");
@@ -71,7 +68,7 @@ function renderXAICard(latestActivity) {
   // Verdict
   const appName = (latestActivity.active_app || "").replace(/\s*\(\d+\)$/, "");
   if (dp < 0.35) {
-    verdict.textContent = `You're in the zone! "${appName}" looks productive. Keep going 🌱`;
+    verdict.textContent = `You're in the zone! "${appName}" looks productive. Keep going.`;
   } else if (dp < 0.65) {
     verdict.textContent = `Borderline focus on "${appName}" — watch the idle time and switching.`;
   } else {
@@ -79,7 +76,6 @@ function renderXAICard(latestActivity) {
   }
 }
 
-// ─── Session Summary ──────────────────────────────────────────────────────────
 function renderSessionSummary(data) {
   const activity = data.recent_activity || [];
   const scoreValues = [...(data.focus_scores || [])].reverse().map(s => s.smoothed_score);
@@ -126,7 +122,6 @@ function renderSessionSummary(data) {
   }
 }
 
-// ─── Refresh Indicator ────────────────────────────────────────────────────────
 function updateRefreshIndicator() {
   const labelEl = document.getElementById("refreshLabel");
   const iconEl = document.getElementById("refreshIcon");
@@ -143,7 +138,6 @@ function spinRefreshIcon() {
   setTimeout(() => icon.classList.remove("spin"), 800);
 }
 
-// ─── Activity Log Cards ───────────────────────────────────────────────────────
 function riskBadge(dp) {
   const pct = (dp * 100).toFixed(0);
   if (dp < 0.35) return `<span class="log-badge log-badge--good">Focused ${pct}%</span>`;
@@ -212,7 +206,6 @@ function renderInterventionCards(interventions) {
   }).join("");
 }
 
-// ─── Charts ───────────────────────────────────────────────────────────────────
 function createFocusChart(labels, values) {
   const ctx = document.getElementById("focusChart").getContext("2d");
   if (focusChart) focusChart.destroy();
@@ -282,7 +275,6 @@ function createAppChart(labels, values) {
   });
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 function average(values) {
   if (!values.length) return 0;
   return values.reduce((acc, curr) => acc + curr, 0) / values.length;
@@ -370,7 +362,6 @@ function renderAdvancedMetrics(data, scoreValues) {
   renderTrendBadges(scoreValues);
 }
 
-// ─── Cute Alert ───────────────────────────────────────────────────────────────
 function renderCuteAlert(interventions) {
   const section = document.getElementById("cuteAlert");
   const latest = interventions && interventions.length ? interventions[0] : null;
@@ -400,7 +391,6 @@ function renderCuteAlert(interventions) {
   section.classList.remove("hidden");
 }
 
-// ─── App Usage ────────────────────────────────────────────────────────────────
 function renderAppUsageList(entries) {
   const host = document.getElementById("appUsageList");
   if (!host) return;
@@ -416,7 +406,6 @@ function renderAppUsageList(entries) {
   }).join("");
 }
 
-// ─── Main Dashboard Load ──────────────────────────────────────────────────────
 async function fetchJson(url, options = {}) {
   const res = await fetch(url, options);
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -477,7 +466,6 @@ async function loadDashboard() {
   }
 }
 
-// ─── Tabs ─────────────────────────────────────────────────────────────────────
 function setActiveTab(tab) {
   document.querySelectorAll(".dash-tab").forEach(btn => {
     const isActive = (btn.dataset.tab || "") === tab;
@@ -499,7 +487,6 @@ function initDashboardTabs() {
   setActiveTab(initial);
 }
 
-// ─── Pomodoro ─────────────────────────────────────────────────────────────────
 function formatClock(secondsLeft) {
   const mins = Math.floor(secondsLeft / 60);
   const secs = secondsLeft % 60;
@@ -557,7 +544,6 @@ function initPomodoro() {
   pomodoroTimer = setInterval(runPomodoroTick, 1000);
 }
 
-// ─── Study Todo ───────────────────────────────────────────────────────────────
 function persistTodos() { localStorage.setItem(TODO_KEY, JSON.stringify(studyTodos)); }
 
 function renderTodos() {
@@ -592,7 +578,6 @@ function initStudyTodo() {
   renderTodos();
 }
 
-// ─── Distraction Apps ─────────────────────────────────────────────────────────
 async function refreshDistractionApps() {
   const apps = await fetchJson("/api/distraction-apps");
   const list = document.getElementById("distractionAppsList");
@@ -624,7 +609,6 @@ function initDistractionAppForm() {
   };
 }
 
-// ─── Browser Block Keywords ───────────────────────────────────────────────────
 function renderBlockKeywords() {
   const host = document.getElementById("blockKeywordsList");
   if (!host) return;
@@ -666,7 +650,6 @@ function initBrowserBlockKeywordsForm() {
   };
 }
 
-// ─── Theme Toggle ─────────────────────────────────────────────────────────────
 function initThemeToggle() {
   const toggle = document.getElementById("themeToggle");
   const themeLabel = document.getElementById("themeLabel");
@@ -682,7 +665,6 @@ function initThemeToggle() {
   toggle.onchange = () => { applyTheme(document.body.classList.contains("theme-dark") ? "light" : "dark"); };
 }
 
-// ─── Music Player ─────────────────────────────────────────────────────────────
 function updateMusicControls() {
   const icon = document.getElementById("musicPlayPauseIcon");
   if (!icon) return;
@@ -783,7 +765,6 @@ function initMusicPlayer() {
   loadSpotifyTracks();
 }
 
-// ─── Init ─────────────────────────────────────────────────────────────────────
 initThemeToggle();
 initDashboardTabs();
 initDistractionAppForm();

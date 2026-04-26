@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,13 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7B8cy4pM+qO7V1R+FrJ6Ro9EMw8fP9YbJM7WQpA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7B8cy4pM+qO7V1R+FrJ6Ro9EMw8fP9YbJM7WQpA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="/static/frontend/css/styles.css" />
 </head>
+
 <body class="theme-dark min-h-screen">
-  <a class="sr-only focus:not-sr-only focus:inline-block focus:mb-3 focus:px-3 focus:py-2 retro-window" href="#mainContent">Skip to dashboard content</a>
+  <a class="sr-only focus:not-sr-only focus:inline-block focus:mb-3 focus:px-3 focus:py-2 retro-window"
+    href="#mainContent">Skip to dashboard content</a>
   <main id="mainContent" class="container mx-auto px-4 md:px-6 py-6 md:py-8 relative z-10 dashboard-shell" role="main">
     <div class="floating-stickers" aria-hidden="true">
       <span class="float-sticker s1"></span>
@@ -46,7 +51,8 @@
       <div class="top-window-content">
         <div>
           <p class="tagline mb-2"><i class="fa-solid fa-heart mr-1"></i> focus buddy mode</p>
-          <h1 class="text-3xl md:text-4xl font-bold app-title">Welcome to focus guardian !<span class="spark">✧</span></h1>
+          <h1 class="text-3xl md:text-4xl font-bold app-title">Welcome to focus guardian !<span class="spark">✧</span>
+          </h1>
           <p class="text-sm text-current opacity-85">Stay focused with a soft, calm productivity flow.</p>
         </div>
         <div style="display:flex;align-items:center;gap:16px;">
@@ -115,8 +121,10 @@
             </div>
             <div class="music-player__head">
               <label class="sr-only" for="musicSearchInput">Search study music</label>
-              <input id="musicSearchInput" class="cute-input music-player__search" placeholder="Search songs (lofi, piano, chill...)" aria-label="Search study music" />
-              <button id="musicSearchBtn" class="cute-btn cute-btn--icon music-player__search-btn" type="button" aria-label="Search music" title="Search music" data-label="Search">
+              <input id="musicSearchInput" class="cute-input music-player__search"
+                placeholder="Search songs (lofi, piano, chill...)" aria-label="Search study music" />
+              <button id="musicSearchBtn" class="cute-btn cute-btn--icon music-player__search-btn" type="button"
+                aria-label="Search music" title="Search music" data-label="Search">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
               </button>
             </div>
@@ -128,7 +136,7 @@
               </div>
             </div>
             <div class="music-player__progress-row">
-              <span class="music-player__star">⭐</span>
+              <span class="music-player__star">&#9733;</span>
               <input id="musicProgress" class="music-player__progress" type="range" min="0" max="100" value="0" />
             </div>
             <div class="music-player__controls">
@@ -141,7 +149,8 @@
               <button id="musicNext" class="mini-pill" type="button" aria-label="Next track">
                 <span class="control-icon control-icon--next" aria-hidden="true"></span>
               </button>
-              <a id="musicOpenSpotify" class="mini-pill music-player__open" href="#" target="_blank" rel="noopener noreferrer">Open</a>
+              <a id="musicOpenSpotify" class="mini-pill music-player__open" href="#" target="_blank"
+                rel="noopener noreferrer">Open</a>
             </div>
             <label class="music-player__autoplay">
               <input id="musicAutoplay" type="checkbox" />
@@ -182,8 +191,7 @@
           <div class="focus-ring-wrap">
             <svg class="focus-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
               <circle class="focus-ring-track" cx="60" cy="60" r="50" />
-              <circle class="focus-ring-fill" id="focusRingFill" cx="60" cy="60" r="50"
-                stroke-dasharray="314"
+              <circle class="focus-ring-fill" id="focusRingFill" cx="60" cy="60" r="50" stroke-dasharray="314"
                 stroke-dashoffset="314"
                 style="transition: stroke-dashoffset 0.8s cubic-bezier(.4,0,.2,1), stroke 0.4s ease;" />
             </svg>
@@ -194,21 +202,33 @@
           </div>
         </article>
 
-        <article class="retro-window panel panel--metric panel-pattern panel-pattern--plaid p-4"><h2 class="metric-label"><i class="fa-solid fa-triangle-exclamation"></i> distraction risk</h2><div id="avgDistraction" class="metric-sub">0%</div></article>
-        <article class="retro-window panel panel--metric panel-pattern panel-pattern--dots p-4"><h2 class="metric-label"><i class="fa-solid fa-bell"></i> nudges sent</h2><div id="interventionCount" class="metric-sub">0</div></article>
-        <article class="retro-window panel panel--metric panel-pattern panel-inspired p-4"><h2 class="metric-label"><i class="fa-solid fa-seedling"></i> current mode</h2><div id="focusStatus" class="metric-status">Monitoring...</div></article>
+        <article class="retro-window panel panel--metric panel-pattern panel-pattern--plaid p-4">
+          <h2 class="metric-label"><i class="fa-solid fa-triangle-exclamation"></i> distraction risk</h2>
+          <div id="avgDistraction" class="metric-sub">0%</div>
+        </article>
+        <article class="retro-window panel panel--metric panel-pattern panel-pattern--dots p-4">
+          <h2 class="metric-label"><i class="fa-solid fa-bell"></i> nudges sent</h2>
+          <div id="interventionCount" class="metric-sub">0</div>
+        </article>
+        <article class="retro-window panel panel--metric panel-pattern panel-inspired p-4">
+          <h2 class="metric-label"><i class="fa-solid fa-seedling"></i> current mode</h2>
+          <div id="focusStatus" class="metric-status">Monitoring...</div>
+        </article>
       </section>
 
       <!-- XAI Explanation Card -->
       <section class="retro-window panel p-4 xai-card" id="xaiCard" aria-label="AI explanation">
-        <div class="window-bar"><span><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> why your focus score is this</span></div>
+        <div class="window-bar"><span><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> why your focus score is
+            this</span></div>
         <div id="xaiContent" class="xai-grid">
           <div class="xai-reason" id="xaiKw">
             <div class="xai-reason__icon"><i class="fa-solid fa-key"></i></div>
             <div>
               <div class="xai-reason__label">Keyword content</div>
               <div class="xai-reason__value" id="xaiKwVal">—</div>
-              <div class="xai-reason__bar-wrap"><div class="xai-reason__bar" id="xaiKwBar"></div></div>
+              <div class="xai-reason__bar-wrap">
+                <div class="xai-reason__bar" id="xaiKwBar"></div>
+              </div>
             </div>
           </div>
           <div class="xai-reason" id="xaiIdle">
@@ -216,7 +236,9 @@
             <div>
               <div class="xai-reason__label">Idle time</div>
               <div class="xai-reason__value" id="xaiIdleVal">—</div>
-              <div class="xai-reason__bar-wrap"><div class="xai-reason__bar" id="xaiIdleBar"></div></div>
+              <div class="xai-reason__bar-wrap">
+                <div class="xai-reason__bar" id="xaiIdleBar"></div>
+              </div>
             </div>
           </div>
           <div class="xai-reason" id="xaiSwitch">
@@ -224,7 +246,9 @@
             <div>
               <div class="xai-reason__label">App switching</div>
               <div class="xai-reason__value" id="xaiSwitchVal">—</div>
-              <div class="xai-reason__bar-wrap"><div class="xai-reason__bar" id="xaiSwitchBar"></div></div>
+              <div class="xai-reason__bar-wrap">
+                <div class="xai-reason__bar" id="xaiSwitchBar"></div>
+              </div>
             </div>
           </div>
           <div class="xai-verdict" id="xaiVerdict">
@@ -300,9 +324,12 @@
               </button>
             </div>
             <div class="pomodoro-presets">
-              <button class="mini-pill pomodoro-preset" type="button" data-mode="focus" aria-label="Pomodoro preset 25 minutes focus and 5 minutes break">25/5</button>
-              <button class="mini-pill pomodoro-preset" type="button" data-mode="deep" aria-label="Pomodoro preset 50 minutes focus and 10 minutes break">50/10</button>
-              <button class="mini-pill pomodoro-preset" type="button" data-mode="sprint" aria-label="Pomodoro preset 90 minutes focus and 15 minutes break">90/15</button>
+              <button class="mini-pill pomodoro-preset" type="button" data-mode="focus"
+                aria-label="Pomodoro preset 25 minutes focus and 5 minutes break">25/5</button>
+              <button class="mini-pill pomodoro-preset" type="button" data-mode="deep"
+                aria-label="Pomodoro preset 50 minutes focus and 10 minutes break">50/10</button>
+              <button class="mini-pill pomodoro-preset" type="button" data-mode="sprint"
+                aria-label="Pomodoro preset 90 minutes focus and 15 minutes break">90/15</button>
             </div>
             <p id="pomodoroMeta" class="pomodoro-meta">Completed cycles: 0</p>
           </div>
@@ -313,59 +340,65 @@
     <!-- ═══════════════════════ CONTROLS TAB ═══════════════════════ -->
     <section id="tabControls" class="dash-page" data-page="controls" hidden>
       <section class="dashboard-grid dashboard-grid--tools">
-      <article class="retro-window panel panel-pattern panel-pattern--dots panel--apps p-4">
-        <div class="window-bar"><span><i class="fa-solid fa-list-check mr-1"></i> distraction app manager</span></div>
-        <div class="manager-sticker-strip">
-          <img src="/static/frontend/img/manager-stickers.png" alt="Cute productivity stickers" />
-        </div>
-        <div class="manager-badges">
-          <span class="manager-badge">study mode</span>
-          <span class="manager-badge">app shield</span>
-          <span class="manager-badge">focus filter</span>
-        </div>
-        <div class="tool-row">
-          <input id="newAppName" class="cute-input flex-1" placeholder="Example: YouTube, Steam, Swiggy..." />
-          <input id="newAppCategory" class="cute-input w-32" placeholder="type" />
-          <button id="addDistractionApp" class="cute-btn cute-btn--icon" type="button" aria-label="Add distraction app" title="Add distraction app" data-label="Add">
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-          </button>
-        </div>
-        <p class="manager-note">Add apps you want Focus Guardian to treat as distraction triggers.</p>
-        <div id="distractionAppsList" class="space-y-2 text-sm pretty-scroll"></div>
-      </article>
-      <article class="retro-window panel panel-pattern panel-inspired panel-keyword p-4">
-        <div class="window-bar"><span><i class="fa-solid fa-book-open mr-1"></i> study planner</span></div>
-        <p class="text-sm opacity-85 mb-3">Plan tasks, keep momentum, and pair with your pomodoro sessions.</p>
-        <div class="study-todo-row">
-          <label class="sr-only" for="todoInput">Add a study task</label>
-          <input id="todoInput" class="cute-input flex-1" placeholder="Add study task (e.g. Revise Trees DP)" aria-label="Add a study task" />
-          <button id="todoAddBtn" class="cute-btn cute-btn--icon" type="button" aria-label="Add task" title="Add task" data-label="Add">
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-          </button>
-        </div>
-        <div id="studyTodoList" class="study-todo-list mt-2" role="list" aria-label="Study tasks"></div>
-        <p id="todoSummary" class="study-todo-summary mt-2" aria-live="polite">0 done / 0 total</p>
-
-        <div class="block-config">
-          <p class="block-config__title">Study Signals</p>
-          <div id="keywordInsights" class="text-sm"></div>
-        </div>
-        <div class="block-config mt-2">
-          <p class="block-config__title">Browser block keywords</p>
-          <p class="block-config__hint">Used by the blocker extension to suppress distracting pages.</p>
-          <div class="block-config__row">
-            <label class="sr-only" for="blockKeywordInput">Add a browser block keyword</label>
-            <input id="blockKeywordInput" class="cute-input flex-1" placeholder="Add keyword (e.g. minecraft)" aria-label="Add a browser block keyword" />
-            <button id="addBlockKeywordBtn" class="cute-btn cute-btn--icon" type="button" aria-label="Add block keyword" title="Add block keyword" data-label="Add">
+        <article class="retro-window panel panel-pattern panel-pattern--dots panel--apps p-4">
+          <div class="window-bar"><span><i class="fa-solid fa-list-check mr-1"></i> distraction app manager</span></div>
+          <div class="manager-sticker-strip">
+            <img src="/static/frontend/img/manager-stickers.png" alt="Cute productivity stickers" />
+          </div>
+          <div class="manager-badges">
+            <span class="manager-badge">study mode</span>
+            <span class="manager-badge">app shield</span>
+            <span class="manager-badge">focus filter</span>
+          </div>
+          <div class="tool-row">
+            <input id="newAppName" class="cute-input flex-1" placeholder="Example: YouTube, Steam, Swiggy..." />
+            <input id="newAppCategory" class="cute-input w-32" placeholder="type" />
+            <button id="addDistractionApp" class="cute-btn cute-btn--icon" type="button"
+              aria-label="Add distraction app" title="Add distraction app" data-label="Add">
               <i class="fa-solid fa-plus" aria-hidden="true"></i>
             </button>
           </div>
-          <div id="blockKeywordsList" class="block-keywords-list"></div>
-          <button id="saveBlockKeywordsBtn" class="cute-btn block-config__save" type="button" aria-label="Save block keywords">
-            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save keywords
-          </button>
-        </div>
-      </article>
+          <p class="manager-note">Add apps you want Focus Guardian to treat as distraction triggers.</p>
+          <div id="distractionAppsList" class="space-y-2 text-sm pretty-scroll"></div>
+        </article>
+        <article class="retro-window panel panel-pattern panel-inspired panel-keyword p-4">
+          <div class="window-bar"><span><i class="fa-solid fa-book-open mr-1"></i> study planner</span></div>
+          <p class="text-sm opacity-85 mb-3">Plan tasks, keep momentum, and pair with your pomodoro sessions.</p>
+          <div class="study-todo-row">
+            <label class="sr-only" for="todoInput">Add a study task</label>
+            <input id="todoInput" class="cute-input flex-1" placeholder="Add study task (e.g. Revise Trees DP)"
+              aria-label="Add a study task" />
+            <button id="todoAddBtn" class="cute-btn cute-btn--icon" type="button" aria-label="Add task" title="Add task"
+              data-label="Add">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="studyTodoList" class="study-todo-list mt-2" role="list" aria-label="Study tasks"></div>
+          <p id="todoSummary" class="study-todo-summary mt-2" aria-live="polite">0 done / 0 total</p>
+
+          <div class="block-config">
+            <p class="block-config__title">Study Signals</p>
+            <div id="keywordInsights" class="text-sm"></div>
+          </div>
+          <div class="block-config mt-2">
+            <p class="block-config__title">Browser block keywords</p>
+            <p class="block-config__hint">Used by the blocker extension to suppress distracting pages.</p>
+            <div class="block-config__row">
+              <label class="sr-only" for="blockKeywordInput">Add a browser block keyword</label>
+              <input id="blockKeywordInput" class="cute-input flex-1" placeholder="Add keyword (e.g. minecraft)"
+                aria-label="Add a browser block keyword" />
+              <button id="addBlockKeywordBtn" class="cute-btn cute-btn--icon" type="button"
+                aria-label="Add block keyword" title="Add block keyword" data-label="Add">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="blockKeywordsList" class="block-keywords-list"></div>
+            <button id="saveBlockKeywordsBtn" class="cute-btn block-config__save" type="button"
+              aria-label="Save block keywords">
+              <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save keywords
+            </button>
+          </div>
+        </article>
       </section>
     </section>
 
@@ -385,4 +418,5 @@
   </main>
   <script src="/static/frontend/js/dashboard.js"></script>
 </body>
+
 </html>

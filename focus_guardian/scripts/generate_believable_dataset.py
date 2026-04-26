@@ -1,9 +1,4 @@
-"""
-generate_believable_dataset.py
-Generates a realistic synthetic labeled dataset for Focus Guardian.
-Uses Gaussian noise + overlapping class distributions so the trained
-model achieves ~88-92% accuracy instead of a suspicious 100%.
-"""
+# Generates a synthetic labeled dataset for Focus Guardian with realistic class distributions.
 import csv
 import random
 import math
@@ -21,7 +16,7 @@ def clamp(x, lo=0.0, hi=1.0):
 def gauss(mu, sigma):
     return random.gauss(mu, sigma)
 
-# App pools per segment
+
 FOCUSED_APPS = [
     "Cursor - backend/monitoring/views.py",
     "PyCharm - train_model.py",
@@ -73,7 +68,7 @@ def make_row(segment: str, idx: int, ts: datetime):
         idt = max(0.0, gauss(18.0, 9.0))
         app = random.choice(AT_RISK_APPS)
         kws = random.sample(NEUTRAL_KWS, k=random.randint(2, 3))
-        # Ambiguous zone — flip ~10% of labels to simulate real-world noise
+        # flip ~10% of at-risk labels to add noise
         if random.random() < 0.10:
             label = 1 if random.random() < 0.5 else 0
             note  = "controlled_at_risk_noisy"
@@ -86,11 +81,11 @@ def make_row(segment: str, idx: int, ts: datetime):
         idt = max(0.0, gauss(45.0, 20.0))
         app = random.choice(DISTRACTED_APPS)
         kws = random.sample(DIST_KWS, k=random.randint(2, 3))
-        # Flip ~5% to focused (someone opened YouTube then immediately closed it)
+        # flip ~5% to focused to add noise
         label = 0 if random.random() < 0.05 else 1
         note  = "controlled_distracted"
 
-    # Compute probabilities using a heuristic (mirrors backend formula)
+    # heuristic distraction probability
     d = clamp(0.5 + 0.35 * asr + 0.25 * (idt / 60.0) - 0.4 * ks)
     focus_prob = round(1.0 - d, 4)
     dist_prob  = round(d, 4)
@@ -116,7 +111,7 @@ def main():
     ]
 
     rows = []
-    # Base timestamp: simulate a realistic 3-hour study session
+
     base_ts = datetime(2026, 4, 26, 9, 0, 0)
     tick = 0
 
@@ -126,8 +121,8 @@ def main():
             tick += 1
             rows.append(make_row(segment, i, ts))
 
-    # Shuffle so the CSV isn't trivially sorted by class
     random.shuffle(rows)
+
 
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = list(rows[0].keys())

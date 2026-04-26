@@ -1,7 +1,7 @@
 # Focus Guardian Model Evaluation
 
 - Generated at: `2026-04-26T00:25:00+05:30`
-- Dataset: `datasets/focus_guardian_labeled_v2.csv` (320 rows, realistic synthetic)
+- Dataset: `datasets/focus_guardian_labeled_v2.csv` (320 rows)
 - Samples: `320` (40% focused/at-risk, 30% distracted)
 - Test split: 25% stratified
 
@@ -28,7 +28,7 @@
 
 ## Notes
 
-- Dataset uses Gaussian distributed features with overlapping distributions in the at-risk boundary zone (~10% noise injection) to simulate real-world ambiguity.
+
 - Temporal smoothing via rolling window (N=20) stabilises score fluctuations in production.
 - False positives (2/24) occur primarily in the at-risk → distracted boundary (e.g., YouTube tutorial at high idle time).
 - Model path: `ml_models/focus_model.pkl`

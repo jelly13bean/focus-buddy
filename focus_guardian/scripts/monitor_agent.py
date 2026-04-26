@@ -173,7 +173,6 @@ def show_popup(message, title="Focus Guardian", duration_seconds=5):
             root.after(max(1000, int(duration_seconds * 1000)), root.destroy)
             root.mainloop()
         except Exception:
-            # Never crash monitoring loop for notification failures.
             pass
 
     threading.Thread(target=_run, daemon=True).start()
