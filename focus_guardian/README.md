@@ -1,198 +1,147 @@
-# Focus Guardian 🛡️
+# Focus Guardian
 
-> **An AI-powered distraction detection and focus enforcement system.**  
-> Monitors your screen in real-time, classifies focus state using a trained ML classifier, and delivers adaptive interventions — all explained by a built-in XAI engine.
+> **An AI-powered, privacy-first distraction detection and focus enforcement system.**
+> Monitors your active screen in real time, classifies focus state with a trained Random Forest model plus explicit app/keyword rules, and delivers throttled, explainable interventions through a live dashboard and Chrome extension.
+
+For the full repository overview, architecture diagrams, database ER diagram, and detailed API payloads, see the [root README](../README.md).
 
 ---
 
 ## Features
 
 | Category | What it does |
-|---|---|
-| 🖥️ **Screen Monitoring** | Captures screenshots every 8s using `mss` (never written to disk) |
-| 🔍 **OCR Analysis** | Extracts visible text via `pytesseract` for keyword relevance scoring |
-| 🤖 **ML Classifier** | Random Forest trained on 320 realistic samples — 91.25% accuracy |
-| 📈 **EWMA Smoothing** | Exponential weighted moving average prevents jittery score updates |
-| 💡 **XAI Explanations** | Per-inference reason cards: *why* your focus score is what it is |
-| 🔔 **Interventions** | Throttled nudges triggered when distraction is sustained (≥5 min cooldown) |
-| 📊 **Live Dashboard** | Focus ring, trend chart, session analytics, styled log cards |
-| ⏱️ **Pomodoro Timer** | 25/50/90-minute presets with auto-cycle |
-| 🎵 **Study Music** | Spotify/iTunes 30s preview player built into dashboard |
-| 🌐 **Browser Extension** | Keyword-based tab blocking synced to backend blocklist |
+| --- | --- |
+| **Screen Monitoring** | Captures the primary monitor every 8s in memory via `mss` (never saved to disk) |
+| **OCR Analysis** | Thresholds frames with OpenCV and extracts visible text via `pytesseract` |
+| **ML Classifier** | `RandomForestClassifier` trained on 320 samples — **91.25% accuracy**, **0.9643 AUC-ROC** |
+| **Rolling Smoothing** | 10-sample rolling window average (`rolling_window = 10`) prevents score jitter |
+| **XAI Explanations** | Live reason cards covering keyword content, idle time, and app switching |
+| **Interventions** | Throttled nudges when distraction ratio `≥ 0.65` or rule matches (`120s` cooldown) |
+| **Live Dashboard** | 4-tab UI (`Overview`, `Study`, `Controls`, `Logs`) with dark/light mode & 10s polling |
+| **Pomodoro & Planner** | `25/5`, `50/10`, `90/15` presets + persistent study task list |
+| **Study Music** | Built-in preview player proxying Spotify API with iTunes Search fallback |
+| **Browser Extension** | Chrome MV3 overlay blocker synced to `/api/browser-block-config` |
 
 ---
 
-## Project Structure
+## Architecture Flow
 
+```mermaid
+flowchart LR
+  A["monitor_agent.py\n(mss + OCR, 8s)"] -->|"POST /api/activity"| B["Django REST API"]
+  E["Chrome Extension\n(MV3, 7s)"] -->|"POST /api/browser-check"| B
+  B --> C["RandomForest +\nRule Classifier"]
+  C --> D["Rolling Score\n(N=10)"]
+  D --> F["Intervention\nController"]
+  D --> G[("SQLite DB")]
+  F --> G
+  G -->|"GET /api/dashboard-data (10s)"| H["Dashboard UI"]
 ```
-focus_guardian/
-├── backend/                    # Django REST backend
-│   ├── analytics_engine/       # Advanced session metrics
-│   ├── interventions/          # Intervention model + controller
-│   ├── ml_engine/              # MLPredictor service
-│   ├── monitoring/             # Activity logging, focus scoring, APIs
-│   └── frontend/               # Dashboard view + seed command
-├── browser_extension/          # Chrome/Chromium blocker extension
-├── datasets/
-│   └── focus_guardian_labeled.csv   # 320-row realistic training dataset
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── DEMO_GUIDE.md
-│   └── synopsis.pdf
-├── frontend/                   # Static assets + dashboard template
-│   ├── static/frontend/{css,js,img}/
-│   └── templates/frontend/dashboard.html
-├── ml_models/
-│   └── focus_model.pkl         # Trained RandomForest (91.25% accuracy)
-├── reports/
-│   ├── model_evaluation.md
-│   └── real_evaluation_before_after.md
-└── scripts/
-    ├── monitor_agent.py             # Main screen capture loop
-    ├── generate_believable_dataset.py
-    ├── train_model_from_labeled.py
-    ├── evaluate_model.py
-    └── replay_demo_session.py       # Controlled demo playback
-```
+
+Deep-dive docs: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) · [`browser_extension/focus_guardian_blocker/README.md`](browser_extension/focus_guardian_blocker/README.md)
 
 ---
 
-## Setup
+## Setup & Run
 
 ### Prerequisites
 
-```bash
-# Python 3.10+
-python --version
-
-# Tesseract OCR engine
-sudo apt install tesseract-ocr          # Ubuntu/Debian
-sudo pacman -S tesseract                # Arch
-brew install tesseract                  # macOS
-
-# Optional (improves signal quality on Linux)
-sudo apt install xdotool xprintidle
-```
+- Python 3.10+
+- Tesseract OCR (`tesseract-ocr` on Ubuntu/Debian, `tesseract` on Arch/macOS, or UB-Mannheim installer on Windows)
+- Optional on Linux: `xdotool` and `xprintidle`
 
 ### Install
 
 ```bash
-git clone <your-repo-url>
-cd focus_guardian
-
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
----
-
-## Running the App
-
-### 1 — Start the backend
+### Run (One Command — Linux / macOS)
 
 ```bash
+bash start.sh           # Backend + live monitor agent
+bash start.sh --demo    # Also runs demo replay session
+```
+
+### Run (Manual — Windows / Cross-Platform)
+
+```bash
+# Terminal 1 — Backend
 cd backend
 python manage.py migrate
-python manage.py seed_focus_guardian   # loads initial distraction apps
+python manage.py seed_focus_guardian
 python manage.py runserver
-```
 
-Open **http://127.0.0.1:8000/** in your browser.
-
-### 2 — Start the monitoring agent
-
-In a second terminal:
-
-```bash
-source .venv/bin/activate
+# Terminal 2 — Live Monitoring Agent
 python scripts/monitor_agent.py --interval 8 --api-base http://127.0.0.1:8000/api
-```
 
-The dashboard will start updating live within 8–10 seconds.
-
-### 3 — (Optional) Run the demo replay
-
-For a controlled classroom demo without needing your actual screen:
-
-```bash
-source .venv/bin/activate
+# Optional — Deterministic Demo Replay
 python scripts/replay_demo_session.py --api-base http://127.0.0.1:8000/api
 ```
 
-This sends a scripted sequence of focused → at-risk → distracted events.
+Dashboard: **`http://127.0.0.1:8000/`** · Admin: **`http://127.0.0.1:8000/admin/`**
 
 ---
 
-## ML Pipeline
-
-### Regenerate dataset + retrain
+## ML Pipeline & Results
 
 ```bash
-source .venv/bin/activate
+# Export labeled rows from backend/db.sqlite3
+python scripts/export_labeled_dataset.py --require-label
 
-# Generate a fresh 320-row realistic dataset
-python scripts/generate_believable_dataset.py
-
-# Train (outputs ml_models/focus_model.pkl)
+# Train classifier (outputs ml_models/focus_model.pkl)
 python scripts/train_model_from_labeled.py \
   --dataset datasets/focus_guardian_labeled.csv \
   --model-out ml_models/focus_model.pkl \
   --algo rf
 
-# Evaluate
-python scripts/evaluate_model.py
+# Compare baseline vs. retrained models
+python scripts/evaluate_before_after.py --dataset datasets/focus_guardian_labeled.csv
 ```
 
-### Current model performance
+| Model | Accuracy | Precision | Recall | F1 | AUC-ROC | 5-Fold CV |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Random Forest** | **0.9125** | 0.8148 | **0.9167** | **0.8627** | 0.9643 | **0.934 ± 0.023** |
+| Gradient Boosting | 0.8875 | 0.7778 | 0.8750 | 0.8235 | 0.9621 | 0.919 ± 0.021 |
+| Logistic Regression | 0.9125 | **0.8696** | 0.8333 | 0.8511 | **0.9688** | 0.916 ± 0.032 |
 
-| Metric | Value |
-|---|---|
-| Accuracy | **91.25%** |
-| Precision (focused) | 0.96 |
-| Precision (distracted) | 0.81 |
-| Recall (avg) | 0.91 |
-| False Positive Rate | 8.3% |
+*Features:* `keyword_score`, `app_switch_rate`, `idle_time_seconds` · *Dataset:* `datasets/focus_guardian_labeled.csv` (320 rows, 75/25 stratified split)
 
-Features: `keyword_score`, `app_switch_rate`, `idle_time_seconds`  
-Algorithm: `RandomForestClassifier(n_estimators=180)`
-
----
-
-## Browser Extension
-
-1. Open Chrome → `chrome://extensions/`
-2. Enable **Developer mode**
-3. Click **Load unpacked** → select `browser_extension/focus_guardian_blocker/`
-
-The extension reads your blocked keyword list from the backend (`/api/browser-block-config`) and suppresses matching tabs.
+![Model Comparison](reports/model_comparison.png)
+![SHAP Feature Importance](reports/shap_summary.png)
+![Confusion Matrix](reports/confusion_matrix.png)
 
 ---
 
-## API Reference
+## API Endpoints
+
+Routes are registered **without** trailing slashes under `/api`:
 
 | Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/activity/` | Submit a monitoring snapshot |
-| `GET` | `/api/focus-score/` | Latest smoothed focus score |
-| `GET` | `/api/dashboard-data/` | Full dashboard payload |
-| `GET/POST` | `/api/distraction-apps/` | Manage distraction app list |
-| `GET/POST` | `/api/browser-block-config/` | Manage browser block keywords |
-| `POST` | `/api/browser-check/` | Browser extension check endpoint |
-| `GET` | `/api/spotify/tracks/` | Study music search proxy |
+| --- | --- | --- |
+| `GET` / `POST` | `/api/activity` | List recent 50 logs / submit monitoring snapshot |
+| `GET` | `/api/focus-score` | Latest raw & smoothed focus score |
+| `GET` / `POST` | `/api/intervention` | List recent 30 interventions / trigger manual log |
+| `GET` | `/api/dashboard-data` | Combined live dashboard payload |
+| `GET` / `POST` | `/api/distraction-apps` | List or add tracked distraction apps |
+| `DELETE` | `/api/distraction-apps/<id>` | Remove a distraction app |
+| `GET` / `POST` | `/api/browser-block-config` | Get or save browser block keywords |
+| `POST` | `/api/browser-check` | Evaluate browser page signal |
+| `POST` | `/api/label-recent-activity` | Attach ground-truth labels (`0` / `1`) for retraining |
+| `GET` | `/api/spotify/tracks` | Study music preview search (Spotify / iTunes fallback) |
 
 ---
 
 ## Privacy
 
-- Screenshots are **never written to disk** — only extracted text metadata is processed.
-- All data is stored locally in SQLite (`backend/db.sqlite3`).
-- No data leaves your machine.
+- Screenshots are processed in memory and **never written to disk**.
+- Monitoring logs, scores, and rules stay locally in `backend/db.sqlite3`.
+- Optional external calls are limited to the Study Music player (Spotify/iTunes) and CDN frontend libraries.
 
 ---
 
-## Tech Stack
+## License
 
-`Python 3.12` · `Django 5` · `scikit-learn` · `pytesseract` · `mss` · `Chart.js` · `Tailwind CSS` · `SQLite`
-
----
+Licensed under **GNU GPL v3.0** — see [`../LICENSE`](../LICENSE).
