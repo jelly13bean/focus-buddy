@@ -42,8 +42,10 @@ function ensureOverlay(message, details = "") {
     fgOverlay.style.alignItems = "center";
     fgOverlay.style.justifyContent = "center";
     fgOverlay.style.fontFamily = "'Segoe UI', sans-serif";
+    const iconUrl = chrome.runtime.getURL("icons/cute-favicon.svg");
     fgOverlay.innerHTML = `
       <div style="max-width:560px;border:3px solid #5f4750;border-radius:18px;background:#fff9f6;padding:22px;box-shadow:0 10px 35px rgba(0,0,0,0.15);text-align:center;">
+        <img src="${iconUrl}" alt="Focus Guardian" style="width:64px;height:64px;margin:0 auto 10px;display:block;" />
         <h2 style="margin:0 0 10px;color:#5d4057;font-size:26px;">Focus Guardian ✨</h2>
         <p style="margin:0 0 10px;font-size:16px;color:#3f3f3f;">${message}</p>
         <p id="fgOverlayDetails" style="margin:0 0 14px;font-size:13px;color:#6b5c68;"></p>
